@@ -239,6 +239,21 @@ walls to the one-bank edit. A changed submessage in a different engine would
 prevent the intended single-bank attribution. No enum or project change is
 accepted before those observations.
 
+**Outcome:** the operator reported completion. Relative to `native-bpm.wpj`,
+`native-clock.wpj` again leaves both Color FX envelopes unchanged. Preset id
+15's Move FX1 instead loses `speed_source = 2`, leaving that field absent.
+All sixteen fixture entries in record 115 also gain `f6 = 15`; this observation
+does not assign that field a meaning. Other records are unchanged.
+
+The third 91-frame series still shows only zero plus one nonzero RGB state on
+each responding PAR; addresses 120 and 190 remain RGB zero. All four heads
+move with shutter 241, dimmer 220, color wheel 0 and reset 0 throughout.
+The planned Color FX1 Clock versus Color FX2 BPM comparison was therefore
+**not realized** in the saved envelopes. Neither a sync enum correction nor a
+Color runtime acceptance follows. An actual Color FX1 screen photograph is
+needed to reconcile the reported panel operation with the decoded engine;
+neither operator error nor a schema swap is assumed.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and
@@ -254,6 +269,7 @@ operator reports are separate evidence from generated project bytes.
 | `native-move.wpj` | `4e41e9900422ba7028dea117c59dd1c2f151a45158a3baed11f820c5f942926f` |
 | `generated-fx.wpj` | `829462d1092102ff4d7322235d32571bb481be2ed221a3e88dece0b94aa2f184` |
 | `native-bpm.wpj` | `3f18db8cd9d6b7217ebbd08af548dbdbe78fa1afed3dcbecb71f56cba159dfd9` |
+| `native-clock.wpj` | `c87181877eb44059908d67e5f47cda58051f4eca17547f01ff209eeb9d762d44` |
 | `bpm-series.dmx` | `5f315b4e4c8cf7782e3024997d2d080aae6e7fc2f56dcbbfc8ca9949a1be3823` |
 | `coral.dmx` | `0ef3baeb49f825e3b0110a85c0be877b30dd37e9241935d54a2c5354488e004c` |
 | `amber.dmx` | `39daa463079ee8d71e560344d624ca9d84759f771d925f0e7fbf565e2598bd6b` |

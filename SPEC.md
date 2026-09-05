@@ -1072,8 +1072,10 @@ kept both Color FX envelopes unchanged (`speed_source = 2`), while adding
 that source value to the inactive Move FX1 bank. A second 91-frame series
 still failed Color progression acceptance. The operator subsequently reported
 musical note, 120 BPM, Internal and Music Break OFF; no sync enum is corrected.
-A native Clock control on Color FX1, leaving FX2 unchanged, is pending
-(PANEL-09).
+A requested native Clock control also leaves both saved Color FX envelopes
+unchanged; only Move FX1 loses source 2, alongside record-115 changes. The
+third trace remains stalled. The intended comparison is not realized and
+requires reconciliation with the panel screen (PANEL-09).
 
 Effect type `f7`, Beam: `0` Sin Wave · `1` Sparkle · `2` Chaser · `3` CanCan ·
 `4` Heartbeat · `5` Wolf Rider · `6–8` FX Seq 1–3.

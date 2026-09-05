@@ -417,7 +417,9 @@ positions, colors, Audio sources and dimmers remain byte-identical. All24
 identities and nine patch checks pass. Generated SHA-256:
 `77c222ce50d482538b657e39f0c93f681cb2f19677943e85046f619be08d9661`.
 
-Managed readback and post-reopen acceptance are pending. Prediction for preset
+Managed transfer/readback passed before and after restart. Stored SHA-256:
+`5378474003ae88efec9fd10655915a3d6882436f31c5cf53d5118ecd701ee99b`.
+Post-reopen acceptance is pending. Prediction for preset
 id4: the retained dots, inserted prism and stopped rotation should accompany
 slow movement within the native travel limits. For id28, the gobo should be
 open with the prism inserted and rotation stopped at the profile's stop band.

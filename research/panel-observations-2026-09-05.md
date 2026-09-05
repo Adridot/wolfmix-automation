@@ -521,6 +521,14 @@ with music present, check the Beam Audio indication and pulse-driven sequence
 changes, then the previously pending segment, focus, bounds and Flash checks.
 Stored bytes alone cannot establish microphone response or optical closure.
 
+The follow-up managed transfer passed record readback before and after restart.
+Stored SHA-256:
+`b0e3ec9fee22c6856d3480f209c408bda8ec5f7fd9d3fb65e4adbae66d5a3908`.
+The saved source was unchanged immediately before transfer and the device
+reported no unsaved edits. Manual reopen and music-pulse acceptance remain
+pending. The local delivery and verified archive include the revised sync
+description; the previous Clock revision is retained separately.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

@@ -337,6 +337,44 @@ without an audio reference and silence control. Retain BPM source 2 and Clock
 absence observations independently; do not infer cross-engine encoding solely
 from this Color edit.
 
+The operator later prioritized an on-site bulk Audio conversion. The isolated
+native Audio probe was not completed before that request. The private generated
+revision uses inherited source 1 at its existing correlated status; a generated
+save cannot promote that value to native validation. PANEL-12 preserves this
+distinction and the new deployment scope.
+
+## PANEL-12 — native venue limits and generated Audio revision
+
+The operator reports four upright heads, displays toward the audience, ordered
+by increasing address from right to left. Addresses 1 and 49 are low and should
+mostly aim upward; 17 and 33 are high and should mostly aim downward. The
+operator calibrated the limits on site and reported satisfaction. The native
+save has PAN bounds 139..192 on all four, TILT 38..165 on 1/49 and an absent
+lower bound with upper 128 on 17/33. The latter reads as zero under the existing
+COV-35 finding; the original omission remains preserved in the file.
+
+These are **native stored values plus operator-reported aiming**, not an
+independent geometric proof that every point in the rectangle faces forward.
+The mounting report alone would not justify guessing these motor values.
+
+The requested private revision preserves record 106 and every fixture/patch
+record byte for byte. It changes only group A's record 150 and record 165:
+29 source-2 FX envelopes become source 1, and the earlier temporary Clock
+control on preset id 15 Color FX1 becomes source 1 too. Both banks of all
+three FX engines are scanned; no source 2 remains. Other Clock effects remain.
+Selected moving presets use fan values below 50; two existing reverse-fan
+position pads use 38 percent. This is selective horizontal reversal within
+the native travel bounds, not a global axis inversion or vertical reversal.
+
+The generated file passes 24 identities and all nine patch rebuild checks.
+Native source SHA-256: `78ef992e3f477d8fa4f8b7b909b979fe610282a9e2b9bac7300828362d3f496b`.
+Generated SHA-256: `e0668473936b7d6bf3378788ddbbf09a98021193c63c2ecd3c1b88c49bb429d7`.
+Managed transfer/readback and post-reopen panel acceptance are pending.
+Prediction: stored records should survive the managed transaction exactly;
+the operator should see Audio on the changed banks after manually reopening.
+Continuous output can check motor bounds, but cannot establish optical
+front/back coverage without the operator's sweep observation.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

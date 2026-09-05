@@ -1086,6 +1086,9 @@ RGB variation on all twelve PARs with stable head shutter/dimmer output
 (PANEL-10). The earlier spaced sampler, timing and panel mode differ; recovery
 cannot be attributed solely to TAP, and no firmware BPM defect is established.
 A native Audio Pulse control on Color FX2 is pending (PANEL-11).
+The later venue revision uses inherited Audio source 1 without promoting its
+status: the operator requested bulk conversion before the isolated native
+probe was completed (PANEL-12).
 
 Effect type `f7`, Beam: `0` Sin Wave · `1` Sparkle · `2` Chaser · `3` CanCan ·
 `4` Heartbeat · `5` Wolf Rider · `6–8` FX Seq 1–3.

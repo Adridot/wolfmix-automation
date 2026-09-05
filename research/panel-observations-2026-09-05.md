@@ -304,6 +304,39 @@ stalled. If C remains stalled, do not change the sync enum or declare BPM
 broken from this test alone. Capture the next series after operator completion;
 no preset rewrite is requested for this control.
 
+**Outcome:** after reported completion, the spaced 89-frame capture shows
+12-14 RGB states per B PAR and 6-24 on five C PARs, but C address 200 stays
+RGB zero. A justified follow-up uses the existing `dmx_envelope` reader,
+enabling USB output once for a continuous 20-second window. It receives
+500 frames over 19.952 seconds (25.01 fps). Every PAR's R, G and B channels
+varies from 0 to 115; no PAR remains dark throughout this continuous window.
+All four head shutters and dimmers remain 241 and 220 while pan/tilt move.
+This accepts Color progression on B/Clock and C/BPM in that running state.
+
+The capture methods differ: the earlier private sampler enables and restores
+USB output for each sample, with a 150 ms sleep, whereas the envelope reader
+keeps streaming enabled. The continuous reader also reports panel mode 0;
+the earlier settings read had reported 16. Capture timing and panel state
+were not held constant. Consequently, do not attribute the recovery solely
+to TAP, diagnose a firmware BPM defect, or treat earlier sparse captures as
+proof of sustained physical blackouts. They remain exact descriptions of
+their samples. Use continuous capture for subsequent animated-output checks.
+
+## PANEL-11 — prospective native Audio Pulse control
+
+The operator prefers microphone-driven accents on energetic cues. Keep preset
+id 15 and B/Color FX1 in Clock, switch only C's Color FX2 to the microphone
+Audio Pulse icon, recapture and save, then play rhythmic audio near the
+controller during the requested continuous capture.
+
+Compare against `native-color-clock.wpj`. The inherited table predicts source
+1 for Audio Pulse, replacing 2 on Color FX2; the native result must decide,
+with all collateral changes recorded. Progress with audio supports operation
+in that state but does not prove beat detection or synchronization accuracy
+without an audio reference and silence control. Retain BPM source 2 and Clock
+absence observations independently; do not infer cross-engine encoding solely
+from this Color edit.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

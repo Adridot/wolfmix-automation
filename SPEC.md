@@ -1081,7 +1081,11 @@ frames still fail Color progression acceptance. The actual Color FX1 Clock
 comparison then changes only its source 2 to absence: all six B PARs progress
 through 12-14 RGB states while C, unchanged in BPM, retains only 2-3 states
 in 91 samples (PANEL-09). This isolates a sync-dependent difference in the
-tested state, not the cause. A global TAP control is pending (PANEL-10).
+tested state, not the cause. After TAP, a continuous 500-frame read shows
+RGB variation on all twelve PARs with stable head shutter/dimmer output
+(PANEL-10). The earlier spaced sampler, timing and panel mode differ; recovery
+cannot be attributed solely to TAP, and no firmware BPM defect is established.
+A native Audio Pulse control on Color FX2 is pending (PANEL-11).
 
 Effect type `f7`, Beam: `0` Sin Wave · `1` Sparkle · `2` Chaser · `3` CanCan ·
 `4` Heartbeat · `5` Wolf Rider · `6–8` FX Seq 1–3.

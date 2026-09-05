@@ -565,6 +565,14 @@ checks pass. The final candidate supersedes the earlier offline candidate:
 `9623ceda98dd7e30ee3949c8904268c3852d8dbb76e57a6801e66575c7d11013`.
 The prospective readback and manual/optical acceptance checks remain unchanged.
 
+Managed transfer of the final candidate passed, including record readback before
+and after restart. Stored SHA-256:
+`dc717a42cae54caabe6d350d7208ddb712ce0716bffe53c88c9e57d23a15f963`.
+The final saved source matched immediately before transfer, with no unsaved
+edits reported. The local recorder was resumed in a new segment with its
+original scheduled end; earlier segments and the intentional transfer gaps
+are retained. Manual reopening and optical acceptance remain pending.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

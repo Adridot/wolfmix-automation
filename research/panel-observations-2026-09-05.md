@@ -529,6 +529,32 @@ reported no unsaved edits. Manual reopen and music-pulse acceptance remain
 pending. The local delivery and verified archive include the revised sync
 description; the previous Clock revision is retained separately.
 
+### Operator-saved texture-page extension
+
+During performance, the operator requested more gobo/prism combinations and
+explicitly required the latest native save as the base. The running local
+recorder captured that save at21:42:21 UTC, with projectChanged=false and SHA-256
+`4264600578bb7586724a54d2ccd70d40e5538aadb0a3babc7b0e36be6d1076a5`.
+It includes operator edits to palette/live state and several presets; these
+must not be replaced by the earlier generated revision.
+
+An additive candidate preserves the forty native preset entries byte-for-byte
+and every record outside165. It appends sixteen cues at ids40–55 using seven
+existing named gobo palette slots with prism1, fixed head colors, slower
+ambient movement or existing Audio Beam patterns. Original cues, including
+operator color-effect choices, remain intact. The names are the saved palette's
+labels; they do not add optical evidence. Patterned/prism output is an artistic
+response to the operator's harshness report, not a measured intensity limit.
+All24 identities and nine patch checks pass. Candidate SHA-256:
+`7570bce9d891ca1a011170ecd4bb69ac8a8b87854b99224efed401ea003e7ec0`.
+
+Before any transfer, require a new source comparison and a clear performance
+window: the managed deploy restarts the controller and recording currently
+owns its USB port. Do not silently interrupt either. Prospective acceptance
+is exact native-entry preservation after readback and manual page3 recall,
+followed by optical checks of texture, static prism and retained room focus.
+The candidate is offline verified; transfer and optical acceptance are pending.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

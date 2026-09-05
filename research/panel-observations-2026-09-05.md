@@ -499,6 +499,28 @@ unsaved edits. Manual reopen and the prospective output checks remain pending.
 The local delivery includes the current project, cue table, operating guide,
 source review, unchanged profile and limits, hashes, and this scoped status.
 
+### Beam synchronization follow-up
+
+The operator subsequently requested microphone synchronization for Beam FX.
+A minimal follow-up starts from the saved revision above, with no unsaved
+device edits. Both Beam bank envelopes in all40 presets use source1, including
+inactive banks:60 envelopes change,20 already have that value. Only record165
+changes, and a decoded comparison allowing only these source fields is exact.
+All24 identities and nine patch checks pass. Candidate SHA-256:
+`9a4cff5cdfc4f99ef498ee63db3daebafe284331f7801e2787fdaec0343ab9dc`.
+
+This supersedes the previous Beam Clock choices, preserving movement timing,
+patterns, levels, Flash states, focus and venue limits. The manual's Beam FX
+page26 describes Audio Pulse from microphone/line input. The source1 mapping
+retains its inherited correlated status; this generated change is not an
+isolated native measurement. Beam stepping now depends on audio pulses;
+continuous movement does not imply continuous intensity stepping in silence.
+
+Before transfer, predict exact managed record readback. After manual reopen
+with music present, check the Beam Audio indication and pulse-driven sequence
+changes, then the previously pending segment, focus, bounds and Flash checks.
+Stored bytes alone cannot establish microphone response or optical closure.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

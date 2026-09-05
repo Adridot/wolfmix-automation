@@ -369,7 +369,22 @@ the native travel bounds, not a global axis inversion or vertical reversal.
 The generated file passes 24 identities and all nine patch rebuild checks.
 Native source SHA-256: `78ef992e3f477d8fa4f8b7b909b979fe610282a9e2b9bac7300828362d3f496b`.
 Generated SHA-256: `e0668473936b7d6bf3378788ddbbf09a98021193c63c2ecd3c1b88c49bb429d7`.
-Managed transfer/readback and post-reopen panel acceptance are pending.
+Managed transfer/readback passed before and after restart. The stored file's
+SHA-256 is `58c11782d04944934aec3810935e4ae5cab8635250581be44c4b2843dd89cd2c`;
+the container version changes while the transaction verifies record equality.
+The operator subsequently confirmed manual reopen, preset id 13 selection and
+the requested Color FX1/2 Audio display. This is generated write/read/display
+acceptance, not the unperformed native single-variable Audio differential.
+
+A continuous 20-second window receives 495 frames at 24.76 fps. Conservative
+16-bit envelopes formed from coarse/fine extrema stay inside every native
+PAN/TILT bound. All four heads move and retain dimmer 220; all twelve PARs
+show color-channel variation. Shutters range from **240 to 241** on all four
+heads, so this run does not establish a constant open shutter. The operator
+subsequently confirmed using controls during capture. This is not an isolated
+idle-preset test and does not establish a new shutter defect. Front-only
+optical coverage and the physical crossing
+shape still rely on the on-site operator observation.
 Prediction: stored records should survive the managed transaction exactly;
 the operator should see Audio on the changed banks after manually reopening.
 Continuous output can check motor bounds, but cannot establish optical

@@ -573,6 +573,26 @@ edits reported. The local recorder was resumed in a new segment with its
 original scheduled end; earlier segments and the intentional transfer gaps
 are retained. Manual reopening and optical acceptance remain pending.
 
+### Texture-page movement-speed follow-up
+
+After the transferred page was tried, the operator found the movement too slow
+and explicitly identified travel through the room, not prism rotation. A
+minimal follow-up changes only the active group-A Move FX speed in ids40–55:
+ambient cues become24–28%, pulse cues34–38%, and dance cues42–46%. Clock sync,
+paths, movement size, fan, focus, static prism and all other fields remain
+unchanged; the first forty native entries remain byte exact. These are control
+settings, not measured angular speeds or a claimed proportional speed ratio.
+
+Source is the preceding stored revision, SHA-256
+`dc717a42cae54caabe6d350d7208ddb712ce0716bffe53c88c9e57d23a15f963`.
+Candidate SHA-256:
+`be58fa22f7adba69a674093fac9ec85770a032ebb6df97a1fcee977356144ebe`.
+All24 structural identities and nine patch checks pass. Before transfer,
+recheck the saved source and dirty state. Predict only those sixteen speed
+changes after managed readback; room movement and comfort remain an optical
+acceptance question after manual reopen. Recording must resume after the
+transfer with its interruption retained.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

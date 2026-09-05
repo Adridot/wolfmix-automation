@@ -1,0 +1,241 @@
+# Panel observations — 2026-09-05
+
+Reader: Format researchers and show authors. Question: What did the panel edits and output checks establish, and what remains untested?
+
+[Repository README](../README.md) · [Evidence ledger](evidence.md) · [Specification](../SPEC.md#preset-pad-color)
+
+## Scope and provenance
+
+W1 Mk1, firmware **2.0.19**, macOS; serial withheld. Project reads and managed
+writes used the local USB client, not WTOOLS. The later show was manually
+reopened by the operator before the live-output tests. Four 16-channel moving
+heads occupied addresses 1, 17, 33 and 49 in group A. Twelve 10-channel PARs
+occupied addresses 100 through 210 in steps of ten, six in B and six in C.
+The fixtures were not connected: these are project, screen and USB-DMX
+observations, not optical acceptance.
+
+This is a **retrospective record of interactive show work**, not a claim that
+its measurements had committed predictions beforehand. Preserve that limitation.
+The isolated RED-to-AUTO pair supports a single-field attribution; native batch
+edits and compound show deployments do not become single-variable experiments
+because they are documented together. The pending tempo test below is still
+unmeasured, with its rival explanations written before the next capture.
+
+The original projects, profiles, photos, full USB output and session details
+remain local and ignored. A neutral, hash-indexed copy is frozen under
+`.wolfmix-state/research/2026-09-05-panel/`; its private manifest maps artifact
+names to original paths. Attached photos were copied out of temporary storage.
+No real show, group, profile or device identifier is published here.
+
+## PANEL-01 — preset field 4 is the button color
+
+The operator first changed the existing preset with id 4 from CYAN to RED,
+then RED to AUTO, capturing and saving on the panel. The second pair is clean:
+`red.wpj` versus `auto.wpj` changes record 165 only, and the only decoded
+preset-field difference is `(id 4, field 4, 1, 254)`. Other records and the
+other preset fields are identical. Container version and integrity bytes are
+not counted as independent payload changes.
+
+**Validated attribution:** `165.f4` stores PRESET EDIT's matrix-button COLOR.
+RED is 1 and AUTO is 254 in the isolated pair; the earlier CYAN observation is
+8. The old permission-mask interpretation of F4-03 is retracted. Its exported
+mapping is retained only for compatibility; the implication assertion had
+already been withdrawn after EXP-06. The codec's existing key
+`engine_permissions` is a legacy misnomer and is not renamed in this change.
+
+Generated projects containing AUTO and then fixed button colors were stored and
+read back through the managed path. The operator reported AUTO cycling between
+scene colors and found it unreadable for navigation. That is an operator
+preference, not a firmware defect. It matches the manual's AUTO behavior and
+must not be confused with Color FX output.
+
+Recheck locally with the existing tools:
+
+```bash
+python3 tools/wpj_diff.py .wolfmix-state/research/2026-09-05-panel/red.wpj .wolfmix-state/research/2026-09-05-panel/auto.wpj
+```
+
+## PANEL-02 — the native named-color batch
+
+The operator assigned the twenty available named colors in order to the first
+twenty preset pads and supplied both a photograph and the UI list. In
+`color-enum.wpj`, id 0 omits field 4; ids 1 through 19 explicitly contain
+values 1 through 19. The full mapping is in [SPEC](../SPEC.md#preset-pad-color).
+The operator's list numbered the dash first, so **its list numbers are not wire
+values**. Native Amber is absent in this save; do not manufacture an explicit
+zero or collapse absence in a decoder. A separate PRESET EDIT photograph shows
+the dash against field value 255.
+
+Status: **observed native enum**, one batch on one controller. The twenty
+assignments are not twenty independent differentials. Unknown enum values remain
+unnamed. The dash does not mean AUTO: AUTO is the isolated value 254.
+
+## PANEL-03 — static color labels are not fixed by slot
+
+The PAR palette photograph shows Amber at both the first pad and pad 16, the
+upper-right pad. Pad 16 contained `R255 G105 B8 W64`; a copied donor slot had
+been incorrectly described as Coral. Other historical palettes contained
+`R255 G127 B80` at that slot. This refutes SPEC's claim that the labels are
+firmware constants **tied to the slot index**. Record 140 still has no name
+field; how the firmware chooses a label from a custom mixture is not established.
+
+Both PAR groups' pad 16 were restored by copying the complete historical
+`R255 G127 B80` pad, preserving the first Amber pad. Subsequent output is recorded
+in PANEL-04. A donor slot index alone is not evidence of its current color, and
+an RGB mixture must not be inferred from a displayed name alone.
+
+## PANEL-04 — warm filter, Amber and PAR Coral output
+
+An existing direct override had used moving-head color channel 9 value 43 for
+the operator's warm-white filter and 93 for Amber. The revised embedded profile
+maps Coral to 40-47 and Amber to 88-95. These ranges contain the historical
+overrides. After manual reopen and operator cue selection, USB captures gave:
+
+| Selection | All four head CH9 | Other relevant output |
+|---|---|---|
+| Coral / warm filter | 40 | All twelve PARs: RGB 76/37/23 at the cue's reduced level; head shutter 241, dimmer 100 |
+| Amber | 88 | Same color byte on all four heads; head shutter 241, dimmer 153 |
+
+These observations corroborate use of the same wheel **band**, not equality
+with the previous midpoint byte. The firmware's chosen start-of-band value
+must not be misdiagnosed as the wrong filter. The PAR capture is consistent
+with the restored Coral mix scaled by the group level; it does not measure the
+physical shade or color calibration.
+
+The operator's earlier first-head-only blackout symptom was not reproduced in
+these snapshots. This does **not** prove firmware 2.0.19 fixes the reported
+2.0.18 bug: there was no controlled version comparison, patch-mutation
+reproduction or connected-fixture test. The four heads shared shutter and
+dimmer output in the samples, which is the narrower result retained here.
+
+## PANEL-05 — native Move Sequence and bottom placement
+
+The operator selected Move FX1's Sequence and bottom placement together on
+preset id 5, then recaptured it and saved. `native-move.wpj` contains:
+
+```text
+bpm_division: 3
+effect_position: [5]
+effect: 7
+speed: 40
+```
+
+Prior effect 3 and placement [1] changed, while other properties were reset or
+omitted as well.
+**Observed:** Sequence corresponds to effect 7 and bottom placement to [5] in
+this capture. It is not an isolated validation of either enum, nor evidence for
+the names of the other eight framing positions. The native omission of other
+properties must not be read as proof they are zero.
+
+## PANEL-06 — generated movement and engine-bank acceptance
+
+A private generated project changed only record 165, group A's record-150
+palette and record 155. It retained all fixture/profile records, static colors,
+gobos and unknown records. It passed 24 structural identities, an identical
+patch rebuild and the 22 hardware-free checks, including 88 boundary tests.
+Managed upload/readback passed before and after restart; the operator then
+manually reopened it and selected preset id 15.
+
+The project assigned A to Move FX2 and B/C to Color FX1/FX2. Its one shared
+Move sequence used eight position indexes `[15,16,17,18,15,19,17,15]`; three
+Beam segment sequences were stored too. In **91 sampled DMX frames over about
+18 seconds**, all four heads changed pan and tilt. Tilt stayed between 2621
+and 6510 in 16-bit output, consistent with the low path. Every sampled head
+shutter was 241, dimmer 220, color wheel 0 and reset channel 0.
+
+This is **observed compound downstream acceptance** of a generated Move FX2
+cue. It does not independently validate size, phase, fan, position framing,
+every step or every bank selector. Beam-sequence playback was not measured.
+Head dimmer stability during one running cue does not prove every transition
+or manual override is free of mechanical movement.
+
+The Color FX portion **failed runtime acceptance**: each responding PAR had
+only two RGB states (one dark), and two PARs stayed dark across the sample.
+Do not describe both Color banks as verified merely because their selectors
+were stored. PANEL-07 records the unresolved cause and next control.
+
+## PANEL-07 — pending tempo and Music Break control
+
+The generated Color/Beam settings use the inherited `speed_source = 2`
+Audio/BPM label. The stalled color trace admits multiple explanations:
+
+- the enum labels may identify the wrong sync source;
+- the internal/external BPM clock may be paused or not advancing;
+- Music Break may pause the effects in the silent bench environment;
+- another active state or an FX setting may be responsible.
+
+The operator was asked to select the **musical-note BPM** mode on Color FX1,
+set internal BPM to 120, turn **Music Break OFF**, recapture preset id 15 and
+save. The operator requested clarification between microphone and musical-note
+modes; completion has **not** been reported or measured at this write-up.
+
+Prediction to test: a changed `speed_source` would challenge the inherited
+enum; an unchanged value with progressing output would leave that reading
+standing and shift attention to the clock or Music Break. Multiple controls
+are being changed, so resumed output alone cannot isolate the root cause.
+Capture the native FX envelope and all changed fields, then record a fresh
+series. Do not change the public enum from the first stalled trace.
+
+The official manual distinguishes Clock, BPM and Audio Pulse, allows a manually
+set/tapped BPM, and says Music Break pauses effects when the microphone or line
+input detects a break. The musical-note mode does not require an external
+Ableton connection. These are documentation facts, not measurements of the
+controller's currently selected settings.
+
+## PANEL-08 — fixture constraints and historical correction context
+
+The operator confirmed CH7 strobe start **75** and CH8 dimmer start **61** for
+one owned moving-head profile. Supplied profiles used 75/69; an older operator
+DMX sheet had used 1/61. The operator explicitly retained 75 and corrected 61.
+The dimmer is reported to be a mechanical beam-obscuring plate. These are
+**operator-reported constraints**, not new threshold measurements from this
+session. The supplied corrected profile was explicitly untested.
+
+A private revision aligned the mode/global dimmer and strobe definitions and
+the corresponding prism definitions while preserving unknown content. The
+embedded show's patch was rebuilt and checked. Standalone SSL2 import and
+physical behavior remain untested. The private fixture files are retained by
+hash below, not committed.
+
+A historical assistant conversation inspected during this task had itself
+retracted a prism diagnosis after discovering that its DMX comparison used the
+wrong loaded project. Its claimed encoder-rounding explanation must not be
+reintroduced as a result of this session. This is historical context, not a
+new prism experiment. The existing dot motif remains gobo palette index 9,
+image id 345, physical channel 11 range 70-76, consistent with the previously
+measured palette mapping.
+
+## Artifact hashes
+
+Files remain local; these hashes identify the frozen evidence. Photos and
+operator reports are separate evidence from generated project bytes.
+
+| Local neutral artifact | SHA-256 |
+|---|---|
+| `red.wpj` | `a712d6b6793a43da54a54d7fe0f3d62393a04f0d740383bd72be159584e38ca8` |
+| `auto.wpj` | `0d15728110288894526d56cb8777657eee16c1e16a8d80f708680e70a746ba43` |
+| `color-enum.wpj` | `f6ebf4d79024673302bf0efac9bf4d98fc63d17c06064e422b0633e194ec8955` |
+| `palette-before.wpj` | `ad1701c6cc141fd58b23f831ca8e3e9f176ce69f968867c6e9d9211f98fd2614` |
+| `palette-after.wpj` | `602bcc39e9545f6383f36e42a069202ed444b58ac073100ee1d77781a6ed7d12` |
+| `native-move.wpj` | `4e41e9900422ba7028dea117c59dd1c2f151a45158a3baed11f820c5f942926f` |
+| `generated-fx.wpj` | `829462d1092102ff4d7322235d32571bb481be2ed221a3e88dece0b94aa2f184` |
+| `coral.dmx` | `0ef3baeb49f825e3b0110a85c0be877b30dd37e9241935d54a2c5354488e004c` |
+| `amber.dmx` | `39daa463079ee8d71e560344d624ca9d84759f771d925f0e7fbf565e2598bd6b` |
+| `move-series.dmx` | `1cc9634e54cea1307cd3d87dd3deed91523004a44f9d309c5e01dc99306a0745` |
+| `series-analysis.json` | `6605b7772a166d53e0f0e56bae2fbb663b17d16ffbf8b195abd123265122dfd3` |
+| `head-profile-source.ssl2` | `8b991326cce331aa00cbb046dc04629e5d20713b143fe6d6143370abf91fcec1` |
+| `head-profile-untested.ssl2` | `902e3c898ab366d3b78356a51cd8ccf18f336bffc78c0f67b354856d638354bf` |
+| `head-profile-revised.ssl2` | `f751f75c2d698f0c188cc3ccea93bd56415bb434ba550a7d849d36607b538744` |
+| `preset-pads.jpg` | `00c56c066c933ca7d4843cc8cbab7099cb5f391a7de3e4d3cbf9ea9d85924147` |
+| `preset-dash.jpg` | `819153a5cbd034667be07034058d0ea8559496c62a608141492cd9cd6de99cff` |
+| `par-palette.jpg` | `32ec2b9cbbe5c9340bf2ac9aa77c7142dd00a8c8f9fdab0653ca8335be7688b8` |
+| `enum-pads.jpg` | `2dfa6183dccbef1e69f6a62c10971639f64853b9c0184f4c1aa54da7f6144f13` |
+
+## Official references
+
+- [W1 reference manual 2.0](https://eu-litterature.n-g.co/Release/wolfmix_w1_reference_manual_en.pdf): PRESET EDIT p.44, Move FX and sequence pp.23-25, Beam FX and sequence pp.26-28, BPM/Music Break p.46.
+- [Public toolkit Color FX notes](https://github.com/gitfeber/wpj-toolkit/blob/main/docs/color-fx.md): provenance of the inherited sync labels; an external table is not a local native measurement.
+
+The private show documentation retains the cue design, calibration instructions
+and operator preferences. This notebook records transferable observations and
+their limits rather than publishing the show itself.

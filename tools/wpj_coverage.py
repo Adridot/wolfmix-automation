@@ -262,7 +262,8 @@ PROOF = {
     ("165", "live_edit_mask"): (CORRELATED, "§5.5"),
     ("165", "fade_ms"): (DEVICE, "§5.3"),
     ("165", "hold_ms"): (CORRELATED, "§5.3"),
-    ("165", "engine_permissions"): (CORRELATED, "§5.4"),
+    # Legacy API key; the measured meaning is preset matrix-button color.
+    ("165", "engine_permissions"): (VALIDATED, "PANEL-01"),
     ("165", "dimmers"): (DEVICE, "GEN-02"),
     ("165", "positions"): (CORRELATED, "§5.1"),
     ("165", "gobos"): (DEVICE, "F29-01"),

@@ -439,8 +439,9 @@ def tableaux_par_groupe_165(w: wpjlib.Wpj) -> None:
                 f"165.f{n}: {len(vals)} varints instead of 8"
 
 
-# f16 engine -> the bit of 165.f4 that must be set for it to be able to act.
-# 0 = Color FX, 1 = Move FX, 2 = Beam FX; see the registry, "F4-03".
+# Historical export only: F4-03's permission interpretation is retracted.
+# PANEL-01 identifies 165.f4 as preset pad color. Do not use this mapping to
+# validate or generate a project; retain the symbol for frozen API callers.
 MOTEUR_VERS_F4 = {0: 3, 1: 2, 2: 4}
 
 

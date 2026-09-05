@@ -126,10 +126,10 @@ _PRESET = {
     # is a percentage of the step time — a different quantity, hence the unit
     # in the name here.
     11: ("fade_ms", "v"), 15: ("hold_ms", "v"),
-    # f4: a permission mask over the three FX engines — engine 0 active in
-    # `f16` implies bit 3 here, engine 1 bit 2, engine 2 bit 4, on every preset
-    # of every file. One-directional: a page may permit an engine none of its
-    # presets uses. Bit 0 is SPEC's Q2 and is not resolved by the name.
+    # f4: PRESET matrix-button color (PANEL-01), NOT engine permissions.
+    # Keep the legacy public key until an operator-approved API migration.
+    # Native RED -> AUTO changed only this field, 1 -> 254. PANEL-02 records
+    # the other UI labels; native Amber omits the field, so preserve absence.
     4: ("engine_permissions", "v"),
     17: ("dimmers", "packed"),            # dimmer per group A–H
     # The five features of the STATIC GOBO screen, as a percentage per group

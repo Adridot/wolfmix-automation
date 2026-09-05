@@ -145,6 +145,7 @@ rewritten to agree with today's interpretation.
 | Reference | How are fixture profiles encoded? | [SSL2 format](docs/ssl2-format.md) |
 | Explanation | How do I establish or retract a finding? | [Methodology](docs/methodology.md) |
 | Evidence | What was measured, and what was withdrawn? | [Evidence ledger](research/evidence.md) |
+| Evidence | What did the 2.0.19 panel session establish about pad colors, movement and output? | [Panel observations](research/panel-observations-2026-09-05.md) |
 | Evidence | Which software and firmware were tested? | [Versions](research/versions.md) |
 | Evidence | What is the record-120 defect and its reproduction? | [Historical bug report](docs/report-record-120.md) |
 | Provenance | What may be reused, and where did it come from? | [Legal](LEGAL.md), [Provenance](PROVENANCE.md) |

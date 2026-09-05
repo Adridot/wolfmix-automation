@@ -34,7 +34,7 @@ later protocol work was read against.
 Corpus hashes in `corpus/SHA256SUMS` — 71 files, regenerated 2026-09-01; the
 files themselves are not distributed ([`LEGAL.md`](LEGAL.md)).
 
-### Evidence cutoff — 2026-09-04
+### Evidence cutoff — 2026-09-05
 
 Every claim below is consolidated from the ledger,
 [`research/evidence.md`](research/evidence.md), up to that date. The ledger is
@@ -359,9 +359,11 @@ here at fixture address + 4 (GEN-01; the published prediction bet `extra2` and
 was wrong on which extra, right on the structure). So `f4`…`f7` reach real
 channels wherever the profile has them, on one measured point.
 
-The 20 pads are named on screen (Amber, Lime, Cyan, UV, Pink, Red, …) but **no
-name is stored in the file** — the labels are firmware constants tied to the
-slot index, unlike record 150 where `f5` holds a per-slot name.
+The 20 pads are named on screen but **no name is stored in this record**.
+The former claim that labels are constants tied to the slot index is
+**retracted** (PANEL-03): a modified pad 16 displayed `Amber` instead of
+`Coral`. The label-selection algorithm is unknown; do not infer a pad's RGB
+values from its index or assume that a familiar donor slot retains its color.
 
 Grid layout, **[correlated]** by transposition from the type-145 measurement:
 4 columns × 5 rows, filled column by column, top to bottom.
@@ -514,7 +516,7 @@ does not re-serialise it the way it does record 115.
 | `f31` | **static colour: 20 bytes = 160 bits = eight 20-bit pad masks**, one per group A–H | **device-confirmed** (§5.1) |
 | `f17` | **dimmer per group A–H as a percentage of `255`**, packed, default `[255]×8`. Rendered through the channel's travel limits: `DMX = 106.f5 + (f17/255)·(106.f6 − 106.f5)`, the same formula as pan/tilt. On a fixture that has colour channels the intensity goes into the **colour** (`pad × f17/255`) and the dimmer channel stays at `f6`. Gated by the controller setting `store group dimmers in preset`. | **device-confirmed** (GEN-02) |
 | `f8` / `f24` | Color FX / Move FX active flag (packed, `[0]` or `[255]`) | correlated |
-| `f4` | **permission mask over the FX engines** — an engine active in `f16` implies its bit here | **[correlated]** (§5.4), checked by `f4_autorise_les_moteurs` |
+| `f4` | **PRESET matrix-button color**; the codec retains the legacy key `engine_permissions` | **validated** (PANEL-01); enum observations in §5.4 |
 | `f16` | **twelve 9-bit group masks**, one per engine, five of them the flash keys | **device-confirmed** (§5.4, §5.7) |
 | `f11` | **FADE in milliseconds**, absent = 0 | **device-confirmed** (§5.3) |
 | `f10` | **content mask**: the six `PRESET EDIT` toggles, a set bit = toggle **off** | **device-confirmed** (§5.3) |
@@ -719,10 +721,35 @@ corpus describes the corpus.
 duplicate slices 0 and 1; ACC-03b wrote one and not the other, and the firmware
 followed `f16` — which is why its Color FX was ignored.
 
-`165.f4` is a **permission mask over these engines**, not a content mask:
-engine 0 active implies `f4` bit 3, engine 1 bit 2, engine 2 bit 4, on every
-preset of every file. The implication is one-directional — a page may permit an
-engine none of its presets uses.
+<a id="preset-pad-color"></a>
+
+**`165.f4` is the PRESET matrix-button color — [validated] (PANEL-01).**
+Changing RED to AUTO and saving changed only this field in preset 4, `1 → 254`,
+with every other record and preset field identical. The old F4-03 permission
+interpretation is **retracted**; its implication check had already been
+withdrawn after EXP-06. Field 4 does not authorize Color, Move or Beam FX.
+The codec key `engine_permissions` and the historical exported constant remain
+for API compatibility, pending an explicit migration decision.
+
+**Native enum observations (PANEL-02), firmware 2.0.19:**
+
+| Stored field 4 | Operator's UI label |
+|---|---|
+| absent | Amber in this native capture; absence is preserved, not filled with zero |
+| 1 / 2 / 3 / 4 | Red / Orange / Coral / Lime |
+| 5 / 6 / 7 / 8 | Green / Pale Green / Yellow / Cyan |
+| 9 / 10 / 11 / 12 | Turquoise / Mint / Lemon / UV |
+| 13 / 14 / 15 / 16 | Blue / Purple / Sky Blue / Pink |
+| 17 / 18 / 19 | Magenta / Pink Panther / White |
+| 254 | AUTO; the isolated differential is PANEL-01 |
+| 255 | dash, photographed separately |
+
+The operator assigned the twenty named colors in order to twenty existing
+presets. This is one native batch, not twenty independent experiments. AUTO
+cycles the pad display through scene colors, as described by the official
+manual; fixed pad colors are separate from fixture color palettes. Evidence,
+hashes and acceptance limits are in the
+[panel notebook](research/panel-observations-2026-09-05.md).
 
 <a id="second-engine"></a>
 
@@ -896,9 +923,9 @@ Page 1, page 2, the page **selector**, then the "active" field:
 
 A selector is a per-group array of eight: `0` = `FX1`, `1` = `FX2`. All three are
 measured, one shot each, and each shot left the other two byte-identical. `f4`
-occupies the Beam "active" slot but F4-03 read it as a permission mask over all
-three engines — the coincidence of position is noted, not read. `f27` does not
-follow the pattern (`f25` is the preset name) and stays unattributed.
+occupies the apparent Beam "active" slot but is the preset pad color
+(PANEL-01); F4-03's permission reading is retracted. Field adjacency does not
+establish a shared meaning. `f27` is the position fade described next.
 
 **`f27` is the per-group position FADE, in milliseconds — [device-confirmed]
 (COV-10).** The `FADE` the `ALL POSITIONS` page prints per group. Three points
@@ -1027,6 +1054,21 @@ Where both sources cover a value, they agree.
 | `f2` | **fade %** | default 100; **above 100 is `Flick`** on move (200 ×12). Colour's 150/200 unexplained | **validated** (FX6-02/03) |
 | `f3` | the third encoder's **second mode**, engine-dependent: **`Feature`** on beam, **`Fan`** on move. Colour has no second mode and never carries `f3` — 0 occurrences on 352 distinct presets | Beam: `1` = `Zoom` measured, absent = `0` = Dimmer. Move: direct %, `83` measured, default **50** — the field is present 352/352 because a centred fan is not a null fan | **validated** on both engines (FX6-03, FX6-04) |
 | `f5` | Color FX: 16-bit **colour mask** over record 135's pads. Move FX: the **effect's position**. Beam FX: **unattributed, and with no candidate left** — all six beam screen properties are placed, and `f5` is absent on all 352 distinct presets | Color: 2 varints (v1 = pads 1–8, v2 = 9–16). Move: one varint, nine on screen, only 0/1/5/6 seen | correlated (Color and Move) |
+
+**Later observations, not a complete enum (PANEL-05):** on firmware 2.0.19,
+the operator selected Move `Sequence` and bottom placement together, captured
+the preset and saved. The resulting Move submessage contains `f7 = 7` and
+`f5 = [5]`. Other FX properties changed too, so these are native observations,
+not two isolated differentials. A subsequently generated eight-step sequence
+ran on Move FX2 with four heads moving (PANEL-06). That compound acceptance
+does not validate every edited FX property independently.
+
+**Tempo acceptance remains open (PANEL-07).** Do not promote or reverse the
+inherited `speed_source` labels from a stalled Color FX trace. Audio Pulse,
+the BPM clock and the controller's Music Break setting must be distinguished.
+The manual says Music Break can pause effects in silence; its state was not
+measured in the stalled trace. A musical-note BPM / 120 BPM / Music Break OFF
+control was requested and remains unmeasured at this cutoff.
 
 Effect type `f7`, Beam: `0` Sin Wave · `1` Sparkle · `2` Chaser · `3` CanCan ·
 `4` Heartbeat · `5` Wolf Rider · `6–8` FX Seq 1–3.
@@ -1730,6 +1772,15 @@ generalisation was wrong where the original measurement was right: it had only
 ever exercised the move sequencer. `f2` was named "sequence flavour" and never
 opened.
 
+**Generated-project observation (PANEL-06):** an eight-step Move path and
+three Beam segment sequences were stored and read back on firmware 2.0.19.
+After manual reopen, a 91-frame series showed all four heads moving on the
+Move FX2 cue with constant shutter and dimmer output. Beam sequence playback
+was not measured. Neither this compound test nor the static color captures
+(PANEL-04) proves a general fix for the reported first-head-only blackout bug.
+PANEL-08 records operator-reported fixture thresholds and mechanical-dimmer
+constraints separately from measured file-format facts.
+
 `flavours_155` in `tools/wpj_identities.py` checks the split and both domains on
 every file.
 
@@ -2197,7 +2248,7 @@ changelog.
 | # | Question | What would settle it |
 |---|---|---|
 | ~~Q1~~ | **Closed 2026-09-01.** `165.f27` is the per-group position FADE in milliseconds (COV-10, §5.6). The route was COV-02 — the field is not zero everywhere, and the WTOOLS/panel split is what made a contrast reachable — then three points on one line. What remains is not this question but its **scope**: only group A is measured, because no fixture sits on the other seven. | — |
-| Q2 | **`f4` bit 0**, set on the move and beam pages, clear on the colour page; bits 1, 5, 6, 7 are never seen outside 255. Under the permission reading, bit 0 is a fourth capability that movement and beam need and colour does not. | A preset composed at the panel on a rig where the candidates separate. Nothing in this corpus does. |
+| Q2 | **Closed by PANEL-01/PANEL-02:** `f4` is the preset pad color. The former fourth-capability interpretation of bit 0 is retracted. | Native RED → AUTO differential and the operator's named-color batch. A public codec-key migration remains a separate API decision. |
 | Q3 | **`f16` slice 11** — non-zero and constant per project (2, 5 or 7), unmoved by every flash latch including the one that had `SMOKE` alone held. | It is not a flash key; nothing says what it is. |
 | Q4 | **`f16` slices 3 and 4** — zero in every file and every experiment, with no key left to assign. COV-07 tried COV-02's author split on them: a WTOOLS 2.0.2 project leaves them zero too. | Provably empty, or empty in everything reachable from this panel **and from WTOOLS**. The second author has now been checked and adds nothing. |
 | Q5 | **`102.f11`** — unattributed and inert across idle static output and with the blinder active, no UI control, no manual entry, present before firmware 2.0. | The search is **stopped**, not open-ended. Untried conditions, for whoever picks it up: strobe or smoke active, effects running, a second universe, MK2/MK3 hardware. |

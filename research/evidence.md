@@ -1,5 +1,9 @@
 # Evidence registry
 
+Reader: Experiment authors. Question: Which observations support the specification, and which have been withdrawn?
+
+[Repository README](../README.md)
+
 Every finding this repository has published, one line each: the date, what was
 done, what came out, and the status it ended at. `SPEC.md` is the consolidated
 read of these; this is the ledger it was built from, and when the two disagree
@@ -21,6 +25,31 @@ is written out below with what it dragged with it; the table then carries every
 entry, refuted ones included.
 
 ## Refutations, withdrawals and status downgrades
+
+### F4-03 permission interpretation — **retracted** (2026-09-05, PANEL-01)
+
+Read: "`165.f4` authorizes the Color, Move and Beam engines." The implication
+check had already been withdrawn after EXP-06, but the misleading codec name,
+coverage attribution, specification table and fourth-capability question
+survived. A native RED-to-AUTO edit now changes **only preset field 4**, `1 →
+254`, in one existing preset. It is the matrix-button color.
+
+The cascade corrects SPEC's table, engine discussion, quadruple analogy and Q2;
+the codec comment and coverage metadata now identify the color setting. The
+legacy API key and exported mapping are retained for compatibility and marked
+as such, not silently renamed or reused as permissions. F4-03's other historical
+observations of `f16` are retained with their own statuses. The new attribution
+and its retrospective provenance are in the
+[panel notebook](panel-observations-2026-09-05.md#panel-01--preset-field-4-is-the-button-color).
+
+### Static color slot labels — **retracted** (2026-09-05, PANEL-03)
+
+SPEC said record-140 labels were fixed by slot index because no name field was
+stored. A photograph shows a modified pad 16 labelled Amber, alongside another
+Amber in pad 1. The absence of a stored name survives; the fixed-index label
+rule does not. The label-selection algorithm remains unknown. The same mistake
+led the private show to copy an amber mixture while describing it as Coral;
+that attribution is corrected explicitly in the notebook.
 
 ### RECALL-01 — `device-confirmed` → **withdrawn** (2026-08-27)
 
@@ -66,7 +95,8 @@ indistinguishable and just as easy to mistake for a proof.
 **What survives.** The mask *shape* — `Searchlight` lighting three toggles at
 once still refutes an enumeration — and the retraction of ACC-03's "closed
 vocabulary" reading. `f4` itself became unknown again, and F4-03 later read it
-as a **permission mask** over the three engines.
+as a **permission mask** over the three engines. That later interpretation is
+itself retracted by PANEL-01; the historical sequence is preserved here.
 
 ### FX2-01 — an identity refuted the day it was added (2026-08-27)
 
@@ -338,7 +368,7 @@ been made, not that there is none.
 |---|---|---|---|---|
 | F4-01 | 2026-08-26 | Six `PRESET EDIT` screens photographed, no write → `f4` is a **bitmask**, not an enumeration (`Searchlight` lights three toggles at once). The bit assignments it published are **retracted** by F4-02. | shape device-confirmed, bits retracted | §5.3 |
 | F4-02 | 2026-08-26 | Two toggles switched off on two presets, one save → **`f10`** moved, `f4` did not. `f10` is the six toggles in screen reading order, a set bit meaning **OFF**; six photographs re-read without a contradiction. Then confirmed in reverse, byte for byte: toggling off, on and off again returns the project to identical bytes. | device-confirmed | §5.3 |
-| F4-03 | 2026-08-26 | Corpus cross of `f4` against the `f16` engine masks → `f4` is a **permission mask** over the three engines, one-directional; slice 2 of `f16` is the Beam FX; slice 7 is the strobe (two presets in 2446); slice 5 is the static layer, hypothesized. | correlated | §5.3, §5.4 |
+| F4-03 | 2026-08-26 | Corpus cross of `f4` against the `f16` engine masks → originally read as a permission mask; that interpretation is **retracted by PANEL-01** after the implication check had already been withdrawn following EXP-06. Historical companion observations remain: slice 2 of `f16` is Beam FX; slice 7 is strobe (two presets in 2446); slice 5 was hypothesized as the static layer, later corrected by GEN-03. | permission interpretation retracted; companion observations retain correlated status | §5.3, §5.4 |
 | F7-01 | 2026-08-26 / 08-27 | First shot, a negative: recalling `Get Moving` moves 110 channels, so `f7` cannot be isolated from an envelope. Second shot on the panel: `f7` is the **Color FX page selector** per group — and both the earlier correlation and its attribution were refuted on the way. | device-confirmed | §5.6 |
 | F7-02 | 2026-08-27 | Group C set to `MOVE FX2` and saved → **nothing moved in record 165**. The rival at p = 0.25 won: a project save does not write the live page; only a `SHIFT` + pad capture does. The version counter incremented while **all 45054 payload bytes stayed identical** — an increment proves nothing about content. | validated → device-confirmed | §5.6 |
 | F7-03 | 2026-08-27 | The same state **captured** into a preset → `f23` = `[0,0,1,0,…]`, exactly as predicted, and `f7` rigorously unchanged. `165.f23` is the Move FX page selector; the record lays its engines out in regular quadruplets. The prediction about `f16` slice 1 was **wrong** (see refutations). | validated | §5.6 |
@@ -591,3 +621,21 @@ UPLOAD-08 ran it: 179 chunks at the vendor's cadence, the icons back.
 | GEN-03 | 2026-08-27 | Five cues identical but for `f31`, to discriminate the record-102 anomaly → the anomaly is that **the live copy is not the file**: with `LIVE EDIT` on, one gesture at the panel rewrites a cue's live copy while the file stays as uploaded. Refutes "`f16` slice 5 is always 255" (`correlated` over 2446 presets), and the fixture index is sequential with 0 omitted. | device-confirmed | §5.4, §10 |
 | SPLIT-01 | 2026-08-31 | Six measures re-running read, named mode, preset recall and one experiment deploy after phase 2 split the device path into four modules → **six conforming**. Measure 4 confirms SCREEN-02's inertia from a *different* starting screen, which is the prediction its author had got wrong. Measure 6's wording was looser than the tool: the read-back differs by SHA-256 and is identical **record by record**, only the version counter at bytes 40–43 moving — which is what `verify_project` compares, and what SPEC §9 measured. | device-confirmed | §9, §10.2 |
 | GUARD-01 | 2026-08-31 | The phase-1 refusals, on the device: nine measures checking that each guard refuses **before** anything reaches the link and that none breaks a path that worked → eight conforming, one refuted and fixed in the session. | device-confirmed | — |
+
+### Panel and show-output observations on firmware 2.0.19
+
+The following session is written up retrospectively. Native differentials,
+operator reports and compound generated-show checks are separated in the
+[notebook](panel-observations-2026-09-05.md); none is described as a previously
+committed experiment. Raw artifacts and original identifiers remain local.
+
+| id | date | manipulation → result | status | SPEC § |
+|---|---|---|---|---|
+| PANEL-01 | 2026-09-05 | W1 Mk1 2.0.19: native RED → AUTO on existing preset id 4, then save → only `165.f4` changes, 1 → 254. The field is PRESET matrix-button color; F4-03's engine-permission interpretation is retracted. Legacy API key preserved. Exact pair and hashes in the notebook. | validated | §5.4 |
+| PANEL-02 | 2026-09-05 | Operator assigns the twenty named colors in order to twenty presets and supplies the list/photo → native Amber omits field 4, Red through White store 1 through 19. Earlier photo maps dash to 255; AUTO is separately isolated as 254. One batch, not twenty independent experiments. | observed | §5.4 |
+| PANEL-03 | 2026-09-05 | PAR palette photograph shows a second Amber at pad 16, whose file components are R255 G105 B8 W64 → the fixed-slot-label claim is retracted; no stored name field is found and the naming algorithm remains unknown. Historical Coral R255 G127 B80 is restored locally to B/C without altering pad 1. | observed; fixed-slot-label claim retracted | §3.3 |
+| PANEL-04 | 2026-09-05 | Manual reopen and operator cue selection on 2.0.19 → all four moving heads emit CH9 40 for the warm filter and 88 for Amber, in bands containing old overrides 43 and 93. All twelve PARs emit Coral RGB 76/37/23 at the reduced cue level. No optical test or cross-version blackout-bug conclusion. | observed | §3.3, §8 |
+| PANEL-05 | 2026-09-05 | Operator selects Move Sequence and bottom placement together, recaptures and saves → effect 7 and effect_position [5], with other FX properties reset/omitted. These are native observations, not isolated differentials or a complete position enum. | observed | §5 |
+| PANEL-06 | 2026-09-05 | Generated eight-step Move path and three Beam segment sequences stored/read back; manual reopen followed by 91 sampled frames → all four heads move on the FX2 cue, shutter 241 and dimmer 220 throughout. Color FX runtime acceptance fails and Beam playback is unmeasured. Structural acceptance is not independent validation of every edited property. | observed | §8 |
+| PANEL-07 | 2026-09-05 | Stalled Color FX trace prompts a musical-note BPM / 120 BPM / Music Break OFF control. Operator requested icon clarification; completion and new capture pending. Sync enum, clock state and silence-induced pause remain rival causes. No public enum correction yet. | planned | §5 |
+| PANEL-08 | 2026-09-05 | Operator confirms strobe start 75, dimmer start 61 and mechanical dimmer construction for one owned profile; supplied corrected SSL2 was untested. Private mode/global alignment and embedded patch checks are retained separately from unperformed optical and standalone-import acceptance. | observed operator report | §8 |

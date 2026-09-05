@@ -76,6 +76,13 @@ Addressed by `id`, which is the linear preset index
 An FX slot must already exist on that preset in the donor; creating one is not
 validated.
 
+**Preset pad colors are a separate setting.** The codec's legacy key
+`engine_permissions` represents the matrix-button color, not FX permission.
+Do not derive it from engine masks. See the
+[measured field and native enum](../SPEC.md#preset-pad-color). It remains
+outside this compiler's supported edit keys; private generated-show acceptance
+does not silently extend the public writer contract.
+
 ### FX sub-message
 
 The same shape for all six slots. Only these keys are accepted:

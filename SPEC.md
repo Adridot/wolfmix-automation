@@ -1067,8 +1067,13 @@ does not validate every edited FX property independently.
 inherited `speed_source` labels from a stalled Color FX trace. Audio Pulse,
 the BPM clock and the controller's Music Break setting must be distinguished.
 The manual says Music Break can pause effects in silence; its state was not
-measured in the stalled trace. A musical-note BPM / 120 BPM / Music Break OFF
-control was requested and remains unmeasured at this cutoff.
+measured in the stalled trace. After the requested control, the native save
+kept both Color FX envelopes unchanged (`speed_source = 2`), while adding
+that source value to the inactive Move FX1 bank. A second 91-frame series
+still failed Color progression acceptance. The operator subsequently reported
+musical note, 120 BPM, Internal and Music Break OFF; no sync enum is corrected.
+A native Clock control on Color FX1, leaving FX2 unchanged, is pending
+(PANEL-09).
 
 Effect type `f7`, Beam: `0` Sin Wave · `1` Sparkle · `2` Chaser · `3` CanCan ·
 `4` Heartbeat · `5` Wolf Rider · `6–8` FX Seq 1–3.

@@ -18,8 +18,9 @@ This is a **retrospective record of interactive show work**, not a claim that
 its measurements had committed predictions beforehand. Preserve that limitation.
 The isolated RED-to-AUTO pair supports a single-field attribution; native batch
 edits and compound show deployments do not become single-variable experiments
-because they are documented together. The pending tempo test below is still
-unmeasured, with its rival explanations written before the next capture.
+because they are documented together. The tempo-control prediction below was
+committed before its follow-up capture; the requested panel settings still
+need confirmation because that capture did not isolate the intended change.
 
 The original projects, profiles, photos, full USB output and session details
 remain local and ignored. A neutral, hash-indexed copy is frozen under
@@ -154,7 +155,7 @@ only two RGB states (one dark), and two PARs stayed dark across the sample.
 Do not describe both Color banks as verified merely because their selectors
 were stored. PANEL-07 records the unresolved cause and next control.
 
-## PANEL-07 — pending tempo and Music Break control
+## PANEL-07 — unresolved tempo and Music Break control
 
 The generated Color/Beam settings use the inherited `speed_source = 2`
 Audio/BPM label. The stalled color trace admits multiple explanations:
@@ -166,15 +167,33 @@ Audio/BPM label. The stalled color trace admits multiple explanations:
 
 The operator was asked to select the **musical-note BPM** mode on Color FX1,
 set internal BPM to 120, turn **Music Break OFF**, recapture preset id 15 and
-save. The operator requested clarification between microphone and musical-note
-modes; completion has **not** been reported or measured at this write-up.
+save. After requesting clarification between microphone and musical-note
+modes, the operator reported completion. The saved project was downloaded and
+a second 91-frame series was captured over about 18 seconds.
 
 Prediction to test: a changed `speed_source` would challenge the inherited
 enum; an unchanged value with progressing output would leave that reading
 standing and shift attention to the clock or Music Break. Multiple controls
 are being changed, so resumed output alone cannot isolate the root cause.
-Capture the native FX envelope and all changed fields, then record a fresh
-series. Do not change the public enum from the first stalled trace.
+The native save leaves **both Color FX submessages unchanged**, including
+`speed_source = 2`. The only added nonzero FX property is instead
+`move_fx1.speed_source = 2` on preset id 15; that cue assigns group A to
+Move FX2. Record 150 and record 165 also omit previously explicit zero values,
+and reorder some FX fields. The fixture records and other records are unchanged.
+These omissions are recorded as omissions, not a new general default rule.
+
+The new series still fails Color FX runtime acceptance. PAR addresses 110 and
+200 have zero RGB throughout; each other PAR has only two RGB states, including
+zero. All twelve PAR dimmer channels remain 255. Their white, amber and UV
+channels are also zero throughout. All four heads continue moving, with
+shutter 241, dimmer 220, color wheel 0 and reset 0 throughout the samples.
+
+This does **not** establish a corrected Color sync enum or prove the requested
+120 BPM / Music Break OFF state was applied at capture time. In a subsequent
+panel read, the operator reported **musical note, 120, Internal, Music Break
+OFF**. This is an operator-reported current state, not a synchronized screen
+capture of the earlier series. Preserve the failed acceptance result; no
+further project revision was deployed. PANEL-09 records the next control.
 
 The official manual distinguishes Clock, BPM and Audio Pulse, allows a manually
 set/tapped BPM, and says Music Break pauses effects when the microphone or line
@@ -205,6 +224,21 @@ new prism experiment. The existing dot motif remains gobo palette index 9,
 image id 345, physical channel 11 range 70-76, consistent with the previously
 measured palette mapping.
 
+## PANEL-09 — prospective single-bank Clock control
+
+After the PANEL-07 panel report, the operator was asked to change only Color
+FX1 on preset id 15 to Clock at 30 percent, leaving Color FX2 unchanged,
+recapture the preset and save. This prediction is recorded before measurement.
+
+Compare both native Color FX envelopes and all other changed fields with
+`native-bpm.wpj`, then capture a time series. If only B progresses while C
+remains stalled, the result supports a sync-dependent difference. If neither
+progresses, the cause remains outside this simple sync comparison. If both
+progress, inspect other changes and global state rather than attributing both
+walls to the one-bank edit. A changed submessage in a different engine would
+prevent the intended single-bank attribution. No enum or project change is
+accepted before those observations.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and
@@ -219,6 +253,8 @@ operator reports are separate evidence from generated project bytes.
 | `palette-after.wpj` | `602bcc39e9545f6383f36e42a069202ed444b58ac073100ee1d77781a6ed7d12` |
 | `native-move.wpj` | `4e41e9900422ba7028dea117c59dd1c2f151a45158a3baed11f820c5f942926f` |
 | `generated-fx.wpj` | `829462d1092102ff4d7322235d32571bb481be2ed221a3e88dece0b94aa2f184` |
+| `native-bpm.wpj` | `3f18db8cd9d6b7217ebbd08af548dbdbe78fa1afed3dcbecb71f56cba159dfd9` |
+| `bpm-series.dmx` | `5f315b4e4c8cf7782e3024997d2d080aae6e7fc2f56dcbbfc8ca9949a1be3823` |
 | `coral.dmx` | `0ef3baeb49f825e3b0110a85c0be877b30dd37e9241935d54a2c5354488e004c` |
 | `amber.dmx` | `39daa463079ee8d71e560344d624ca9d84759f771d925f0e7fbf565e2598bd6b` |
 | `move-series.dmx` | `1cc9634e54cea1307cd3d87dd3deed91523004a44f9d309c5e01dc99306a0745` |

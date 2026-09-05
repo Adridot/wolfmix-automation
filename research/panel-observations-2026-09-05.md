@@ -555,6 +555,16 @@ is exact native-entry preservation after readback and manual page3 recall,
 followed by optical checks of texture, static prism and retained room focus.
 The candidate is offline verified; transfer and optical acceptance are pending.
 
+The operator authorized a transfer window and saved again after the dirty-state
+guard refused two attempts. No transfer was made on either refusal. The final
+native source, now reporting projectChanged=false, has SHA-256
+`b53625c3f16d4461d2650bfe19e02d7a18a9ee16870ee4dcdbe69efade31bfb5`.
+The same additive recipe was rebuilt from that source; the original forty
+entries and every nonpreset record remain byte exact. All structural and patch
+checks pass. The final candidate supersedes the earlier offline candidate:
+`9623ceda98dd7e30ee3949c8904268c3852d8dbb76e57a6801e66575c7d11013`.
+The prospective readback and manual/optical acceptance checks remain unchanged.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

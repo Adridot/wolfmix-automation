@@ -250,9 +250,30 @@ each responding PAR; addresses 120 and 190 remain RGB zero. All four heads
 move with shutter 241, dimmer 220, color wheel 0 and reset 0 throughout.
 The planned Color FX1 Clock versus Color FX2 BPM comparison was therefore
 **not realized** in the saved envelopes. Neither a sync enum correction nor a
-Color runtime acceptance follows. An actual Color FX1 screen photograph is
-needed to reconcile the reported panel operation with the decoded engine;
-neither operator error nor a schema swap is assumed.
+Color runtime acceptance follows. A Color FX1 screen photograph was requested
+to reconcile the reported panel operation with the decoded engine.
+
+**Operator correction:** the operator then explicitly confirmed having made
+all previous sync edits on **Move FX**, not Color FX. This resolves the
+reported-operation mismatch without changing the codec schema. It does not
+explain the stalled Color output.
+
+The operator subsequently selected Color FX1's musical-note mode and speed
+1/2, recaptured preset id 15 and saved. `native-color-bpm.wpj` has the same
+record payloads as `native-clock.wpj`: both Color FX envelopes still carry
+source 2 and division 4. The active mask is `[6]`, with bank selectors
+`[0,0,1,0,0,0,0,0]`: B uses FX1, C uses FX2, A has no Color FX enabled.
+The subsequent 90-frame series again has two RGB-zero PARs (110 and 200),
+with only zero plus one nonzero RGB on every other PAR. The four head shutter
+and dimmer channels remain 241 and 220 throughout while pan/tilt change.
+This supplies an operator-reported Color BPM observation, not an isolated
+sync differential or successful Color playback acceptance.
+
+**Prospective repeat:** the operator was asked to repeat the Clock/30-percent
+control on the actual **Color FX page 1**, retaining B alone on FX1 and C on
+unchanged FX2, then recapture and save. The original one-bank predictions
+above remain in force. Compare against `native-color-bpm.wpj`; record any
+additional changes before assigning the output difference to the sync mode.
 
 ## Artifact hashes
 
@@ -270,6 +291,7 @@ operator reports are separate evidence from generated project bytes.
 | `generated-fx.wpj` | `829462d1092102ff4d7322235d32571bb481be2ed221a3e88dece0b94aa2f184` |
 | `native-bpm.wpj` | `3f18db8cd9d6b7217ebbd08af548dbdbe78fa1afed3dcbecb71f56cba159dfd9` |
 | `native-clock.wpj` | `c87181877eb44059908d67e5f47cda58051f4eca17547f01ff209eeb9d762d44` |
+| `native-color-bpm.wpj` | `ee768e3a2215d00641884aacc8d168cb8436540e790049573f70a0138dc9b0ad` |
 | `bpm-series.dmx` | `5f315b4e4c8cf7782e3024997d2d080aae6e7fc2f56dcbbfc8ca9949a1be3823` |
 | `coral.dmx` | `0ef3baeb49f825e3b0110a85c0be877b30dd37e9241935d54a2c5354488e004c` |
 | `amber.dmx` | `39daa463079ee8d71e560344d624ca9d84759f771d925f0e7fbf565e2598bd6b` |

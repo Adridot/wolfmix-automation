@@ -1074,8 +1074,11 @@ still failed Color progression acceptance. The operator subsequently reported
 musical note, 120 BPM, Internal and Music Break OFF; no sync enum is corrected.
 A requested native Clock control also leaves both saved Color FX envelopes
 unchanged; only Move FX1 loses source 2, alongside record-115 changes. The
-third trace remains stalled. The intended comparison is not realized and
-requires reconciliation with the panel screen (PANEL-09).
+third trace remains stalled. The operator then confirmed editing Move FX by
+mistake, resolving that mismatch. A subsequent reported Color FX1 note/1/2
+save retains source 2/division 4 and unchanged record payloads; 90 sampled
+frames still fail Color progression acceptance. The actual Color FX1 Clock
+comparison is pending (PANEL-09).
 
 Effect type `f7`, Beam: `0` Sin Wave · `1` Sparkle · `2` Chaser · `3` CanCan ·
 `4` Heartbeat · `5` Wolf Rider · `6–8` FX Seq 1–3.

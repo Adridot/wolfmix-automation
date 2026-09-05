@@ -11,8 +11,9 @@ writes used the local USB client, not WTOOLS. The later show was manually
 reopened by the operator before the live-output tests. Four 16-channel moving
 heads occupied addresses 1, 17, 33 and 49 in group A. Twelve 10-channel PARs
 occupied addresses 100 through 210 in steps of ten, six in B and six in C.
-The fixtures were not connected: these are project, screen and USB-DMX
-observations, not optical acceptance.
+The initial bench observations were made without fixtures connected. Later
+venue sections include operator reports with the fixtures installed; USB-DMX
+measurements and optical reports remain separate evidence.
 
 This is a **retrospective record of interactive show work**, not a claim that
 its measurements had committed predictions beforehand. Preserve that limitation.
@@ -490,6 +491,14 @@ confirm group exclusions and that no Flash survives the exit. If the global
 setting is disabled, enable it on the panel before judging the preset bytes.
 An optical report is still required for the blade's dark state and prism.
 
+Managed transfer subsequently passed, including record readback before and
+after restart. Stored SHA-256:
+`5c30895e887654990d7b38b56db8a9f6e176837138ec456f011248f6b6e3029e`.
+The saved source was re-read unchanged immediately before transfer, with no
+unsaved edits. Manual reopen and the prospective output checks remain pending.
+The local delivery includes the current project, cue table, operating guide,
+source review, unchanged profile and limits, hashes, and this scoped status.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and
@@ -525,6 +534,18 @@ operator reports are separate evidence from generated project bytes.
 
 - [W1 reference manual 2.0](https://eu-litterature.n-g.co/Release/wolfmix_w1_reference_manual_en.pdf): PRESET EDIT p.44, Move FX and sequence pp.23-25, Beam FX and sequence pp.26-28, BPM/Music Break p.46.
 - [Public toolkit Color FX notes](https://github.com/gitfeber/wpj-toolkit/blob/main/docs/color-fx.md): provenance of the inherited sync labels; an external table is not a local native measurement.
+
+The private creative review also consulted original English video transcripts:
+[Christian Jackson's Echostage commentary](https://www.youtube.com/watch?v=XoJF-2ugu2U)
+(3:46-5:46: dark preparation and reveal),
+[his effects tutorial](https://www.youtube.com/watch?v=rZlOplxwNEs)
+(7:37-12:35: selection, phase and grouping), and
+[Jefferson Waful with Luke Stratton](https://www.youtube.com/watch?v=bPf1svox900)
+(8:17-8:54: held accents; 15:54-16:05: mechanical wheel latency).
+These support artistic adaptations, not numeric WPJ mappings. The transcripts
+are automatic captions; no frame-by-frame optical analysis is claimed.
+[Rob Sayer's minimal busking study](https://www.onstagelighting.co.uk/console-programming/essential-busking-page-lighting-control/)
+provides a practitioner reference for distinct system roles and usable returns.
 
 The private show documentation retains the cue design, calibration instructions
 and operator preferences. This notebook records transferable observations and

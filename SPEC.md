@@ -892,6 +892,12 @@ preset:
 | `FOCUS` | `f32` | | `IRIS` | `f35` |
 | `PRISM` | `f33` | | | |
 
+**Profile-dependent interpretation (PANEL-13):** the venue operator reports
+Prism 0 as off, 1 as static insertion and values above1 as increasing rotation
+speed on the tested rig. This is not a universal prism-strength percentage.
+The resulting generated show uses1 for static prism; its native channel
+acceptance remains pending, and the report is not an isolated format probe.
+
 Their schema-10 defaults `50 / 0 / 100 / 100` on `f32`–`f35` read as Focus 50 %,
 Prism 0 %, Zoom 100 %, Iris 100 %. **[observed]** The device writes those
 defaults out explicitly: a controller save of a file of ours that **omitted**

@@ -390,6 +390,40 @@ the operator should see Audio on the changed banks after manually reopening.
 Continuous output can check motor bounds, but cannot establish optical
 front/back coverage without the operator's sweep observation.
 
+## PANEL-13 — beam look and operator-reported prism semantics
+
+The operator reports that nonadjacent color-wheel jumps look poor on the
+installed beam heads, and requests mostly open beams, with the original waltz
+dot motif and a limited drop accent retained. The current show already has no
+Color FX active on group A and exactly one static head color per preset. No
+wheel-adjacency enum is inferred from palette order, and no new head Color FX
+is introduced. This does not constrain arbitrary static preset changes.
+
+The operator specifically reports the GOBO page's Prism parameter as **0=off,
+1=static prism, above1=increasing rotation speed** on this rig. This is an
+operator report, not a new native differential or a statement about every
+fixture profile. Previous values 30/45/25 must not be described as static
+prism strength; they request rotation under this reported behavior.
+
+A private revision changes record165 only: 22 gobo selections become open,
+six waltz presets retain the existing dot motif, and one drop retains its gobo.
+All six waltz presets use prism1, as do the two remaining prism accents.
+The operator also requested more movement: 22 additional presets receive
+native-derived Clock Move FX envelopes, taking the animated count from11 to33.
+The existing eleven moving cues are preserved, including their custom sequence.
+Four display names are updated to
+reflect removed motifs, preserving their ids and pad colors. Fixtures, limits,
+positions, colors, Audio sources and dimmers remain byte-identical. All24
+identities and nine patch checks pass. Generated SHA-256:
+`77c222ce50d482538b657e39f0c93f681cb2f19677943e85046f619be08d9661`.
+
+Managed readback and post-reopen acceptance are pending. Prediction for preset
+id4: the retained dots, inserted prism and stopped rotation should accompany
+slow movement within the native travel limits. For id28, the gobo should be
+open with the prism inserted and rotation stopped at the profile's stop band.
+Compare the emitted physical channels after manual reopen.
+Optical acceptance of the static prism still belongs to the operator.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

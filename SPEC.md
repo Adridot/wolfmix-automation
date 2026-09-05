@@ -1078,7 +1078,10 @@ third trace remains stalled. The operator then confirmed editing Move FX by
 mistake, resolving that mismatch. A subsequent reported Color FX1 note/1/2
 save retains source 2/division 4 and unchanged record payloads; 90 sampled
 frames still fail Color progression acceptance. The actual Color FX1 Clock
-comparison is pending (PANEL-09).
+comparison then changes only its source 2 to absence: all six B PARs progress
+through 12-14 RGB states while C, unchanged in BPM, retains only 2-3 states
+in 91 samples (PANEL-09). This isolates a sync-dependent difference in the
+tested state, not the cause. A global TAP control is pending (PANEL-10).
 
 Effect type `f7`, Beam: `0` Sin Wave · `1` Sparkle · `2` Chaser · `3` CanCan ·
 `4` Heartbeat · `5` Wolf Rider · `6–8` FX Seq 1–3.

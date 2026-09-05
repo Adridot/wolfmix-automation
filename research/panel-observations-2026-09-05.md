@@ -275,6 +275,35 @@ unchanged FX2, then recapture and save. The original one-bank predictions
 above remain in force. Compare against `native-color-bpm.wpj`; record any
 additional changes before assigning the output difference to the sync mode.
 
+**Actual Color Clock outcome:** `native-color-clock.wpj` changes only record
+165, preset id 15, Color FX1: `speed_source = 2` becomes absent. Every other
+record payload and preset property is unchanged. The operator-selected
+musical-note / Clock transition therefore has a clean native differential;
+absence is retained rather than converted to an explicit zero.
+
+In the following 91-frame series, all six B PARs have 12-14 distinct RGB
+states, each reaching a total RGB level of 230. C retains only 2-3 RGB states
+per PAR, including zero. All heads move with shutter 241, dimmer 220, wheel 0
+and reset 0 throughout. This supports a sync-dependent progression difference
+in the tested state, with successful B Color FX1 progression in Clock mode;
+it does not establish the cause of the stalled BPM path or accept every cue.
+A subsequent settings read reports engine enabled, external sync disabled,
+USB DMX initially disabled and no unsaved project change. These settings do
+not expose the BPM value or Music Break state.
+
+## PANEL-10 — prospective TAP control
+
+Keep the current preset active with B Color FX1 in Clock and C Color FX2 in
+the unchanged musical-note mode. Ask the operator to tap BPM TAP four times
+at roughly half-second intervals, then leave the effects running. The manual
+says repeated taps calculate BPM and a new tap can resynchronize phase.
+
+Prediction: if C starts progressing after tapping while B keeps progressing,
+the clock state is implicated, without establishing why it was previously
+stalled. If C remains stalled, do not change the sync enum or declare BPM
+broken from this test alone. Capture the next series after operator completion;
+no preset rewrite is requested for this control.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and
@@ -292,6 +321,7 @@ operator reports are separate evidence from generated project bytes.
 | `native-bpm.wpj` | `3f18db8cd9d6b7217ebbd08af548dbdbe78fa1afed3dcbecb71f56cba159dfd9` |
 | `native-clock.wpj` | `c87181877eb44059908d67e5f47cda58051f4eca17547f01ff209eeb9d762d44` |
 | `native-color-bpm.wpj` | `ee768e3a2215d00641884aacc8d168cb8436540e790049573f70a0138dc9b0ad` |
+| `native-color-clock.wpj` | `7f5b99159c62ab7a77c1c371cc810f76729a95f8b196e1a3fba7ba979b118dbb` |
 | `bpm-series.dmx` | `5f315b4e4c8cf7782e3024997d2d080aae6e7fc2f56dcbbfc8ca9949a1be3823` |
 | `coral.dmx` | `0ef3baeb49f825e3b0110a85c0be877b30dd37e9241935d54a2c5354488e004c` |
 | `amber.dmx` | `39daa463079ee8d71e560344d624ca9d84759f771d925f0e7fbf565e2598bd6b` |

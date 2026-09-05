@@ -426,6 +426,70 @@ open with the prism inserted and rotation stopped at the profile's stop band.
 Compare the emitted physical channels after manual reopen.
 Optical acceptance of the static prism still belongs to the operator.
 
+## PANEL-14 — selective head Beam FX and stored Flash accents
+
+The venue operator requests fewer waltz variations, a reusable fallback based
+on earlier projects, stored Flash accents, and selective Beam FX to reduce the
+amount of simultaneous light from the four powerful heads. This supersedes
+the earlier design preference to keep Beam FX entirely off group A; the
+mechanical blade and nonadjacent color-wheel constraints still apply.
+
+The latest native save has SHA-256
+`bd426539ca30ff683b029f3e93eac090709eb38d6aa1c57f38f565bcdb8bfef4`.
+No preset carries a latched Flash slice. Record102 excludes B/C from STROBE
+and BLINDER, with strobe speed100. Two native movement envelopes changed,
+and record161 item1 gained neutral field `f2=1`. There is no record160.
+Do not relabel the new field from this compound save. The operator reports
+enabling a fixed focus Live Edit; a subsequent continuous125-frame observation
+reads CH13=183 on all four heads. This establishes current output, not where
+the encoder value is serialized. Record161 is preserved verbatim.
+
+The private candidate changes records102,155,165 only. It retains two waltz
+looks, supplies the earlier fallback movement with a static head filter and
+wall Color FX, and assigns hard-cut head Beam FX in19 presets, including two
+copies of the fallback. Seven affected wall cues share Beam FX2 on B/C because
+Beam FX1 is allocated to A: the controller has two banks, not three. Existing
+wall sequence columns and the Move sequence remain unchanged. Three head
+segment patterns are added to the existing Beam sequences:
+
+- Sequence1: `1,2,4,8,4,2,1,0`.
+- Sequence2: `9,6,9,6`.
+- Sequence3: `5,10,5,10,0,5,10,0`.
+
+These are segment masks, not a newly measured fixture-selection schema. Each
+active A envelope uses Dimmer, Fade0, Size100 and Phase0. Expected output is
+endpoint switching with no programmed intermediate blade positions. Whether
+the minimum physically closes the blade, and which head occupies each segment,
+must be checked on this rig. A lower simultaneous beam count does not reduce
+the peak brightness of an individual beam.
+
+The candidate uses the established five Flash slices: id9 WOLF, id25 STROBE
+and SPEED, id27 STROBE, id32 BLINDER, id39 BLACKOUT. Other cues explicitly clear
+those slices. STROBE remains head-only at55%; WOLF and BLINDER exclude A,
+BLINDER fade-out is index2, SPEED is2x, and physical release modes stay FLASH.
+The controller's Include Flash buttons in Preset setting must be enabled.
+There is no claim that a stored latched Flash automatically times out; a
+preset hold time controls playlist dwell, not manual Flash duration. No SMOKE
+state is invented, and no speed ramp is encoded in the global strobe setting.
+
+Focus72% is added as a base fallback to all presets, predicting CH13=183 with
+the current profile. Limits, patch, profiles, position offsets and the native
+record161 remain byte-identical. Head Color FX stays off; no note/BPM source2
+is retained. The two native movement edits are retained on their corresponding
+ids, even though one cue is repurposed. Candidate SHA-256:
+`f35931cb8db9141f629bea91581432a5d2140b3678608bcf7cde4f196ac2bdcf`.
+All24 identities and nine patch checks pass.
+
+**Prospective acceptance, before transfer:** managed store/readback must match
+the candidate records. After manual reopen, first recall id3 with controls
+untouched and continuously capture DMX. Expect changing head positions inside
+the retained limits, alternating dimmer endpoints, stable focus183 and no
+strobe. Check the segment membership and dark phases from complete frames,
+not independent min/max values alone. Then test a STROBE cue and a clean exit;
+confirm group exclusions and that no Flash survives the exit. If the global
+setting is disabled, enable it on the panel before judging the preset bytes.
+An optical report is still required for the blade's dark state and prism.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

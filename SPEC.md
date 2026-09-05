@@ -1027,6 +1027,13 @@ completely accounted for.
 Whether a preset carries flash state at all is a Settings toggle (`Include Flash
 buttons in Preset`), not a property of the file format.
 
+PANEL-14 applies these established slices in a private venue show alongside
+hard-cut Beam sequences. Its generated acceptance is tracked in the
+[panel notebook](research/panel-observations-2026-09-05.md#panel-14--selective-head-beam-fx-and-stored-flash-accents).
+A preset's latched state does not establish a timed one-shot on recall; the
+manual's Flash timer starts after physical button release. Head segment
+membership and physical blade closure remain runtime/optical checks.
+
 <a id="preset-names"></a>
 
 ### 5.8 Preset names are capped at 19 UTF-8 bytes — **[device-confirmed]**

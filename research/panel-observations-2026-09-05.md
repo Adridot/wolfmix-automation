@@ -593,6 +593,13 @@ changes after managed readback; room movement and comfort remain an optical
 acceptance question after manual reopen. Recording must resume after the
 transfer with its interruption retained.
 
+The source matched immediately before transfer and projectChanged was false.
+Managed record readback passed before and after restart. Stored SHA-256:
+`c40c655fc2dc337c813fe3bc0e748d2dd5c5f25b76a1ac3a23a8487c842dd953`.
+Recording resumed in another retained segment with the same scheduled end.
+Manual reopen and the operator's appraisal of the faster movement remain
+pending; stored speed values do not establish the optical result.
+
 ## Artifact hashes
 
 Files remain local; these hashes identify the frozen evidence. Photos and

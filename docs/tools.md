@@ -246,22 +246,18 @@ The self-check re-runs the identity lattice from the registry ("Variant B/C
 top-level map") on every B/C file present, and abstains without a corpus.
 Strictly read-only — variants B and C have no writer, by rule.
 
-## `wpj_api.py` — inspect JSON, `wpj-toolkit` shape
+## `wpj_api.py` — inspect JSON
 
 ```bash
 python3 tools/wpj_api.py project.wpj > inspect.json
 ```
 
-Emits the same response shape as WPJ Studio's `POST /api/v1/inspect`
-(`modelVersion`, `project`, `presets[]`, `fixtures`, `validation`,
-`unknown_tlvs`), computed locally and offline. Tooling written against that
-schema works here with no upload. See [`../PROVENANCE.md`](../PROVENANCE.md)
-for why the hosted API is not called.
+Emits inspect JSON (`modelVersion`, `project`, `presets[]`, `fixtures`,
+`validation`, `unknown_tlvs`), computed locally and offline.
 
-Two additive differences, both deliberate:
+Additional output details:
 
-- `fixtures.status` may be `"partial"` — types 105/116 are decoded where the
-  upstream schema reports `unsupported`;
+- `fixtures.status` may be `"partial"` — types 105/116 are decoded;
 - `x_records` carries the full codec decode, so nothing is lost.
 
 `speedPercent`, `phasePercent`, `sizePercent` and `fadePercent` are emitted

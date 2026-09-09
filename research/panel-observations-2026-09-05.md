@@ -634,7 +634,9 @@ operator reports are separate evidence from generated project bytes.
 ## Official references
 
 - [W1 reference manual 2.0](https://eu-litterature.n-g.co/Release/wolfmix_w1_reference_manual_en.pdf): PRESET EDIT p.44, Move FX and sequence pp.23-25, Beam FX and sequence pp.26-28, BPM/Music Break p.46.
-- [Public toolkit Color FX notes](https://github.com/gitfeber/wpj-toolkit/blob/main/docs/color-fx.md): provenance of the inherited sync labels; an external table is not a local native measurement.
+
+The inherited sync labels come from external documentation; an external table
+is not a local native measurement.
 
 The private creative review also consulted original English video transcripts:
 [Christian Jackson's Echostage commentary](https://www.youtube.com/watch?v=XoJF-2ugu2U)

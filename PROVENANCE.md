@@ -29,58 +29,28 @@ The local archive is outside this repository and its captures, application
 images and generated reconstruction remain private. The frozen hashes and the
 resulting event/framing facts are the provenance published here.
 
-**Correction, 2026-08-31.** An earlier revision of this paragraph said
-*everything* came from those two sources "and nothing else", and then the
-section below listed four things reused from `wpj-toolkit`. Both cannot be
-true. What is true is the narrower claim above: the **wire format** is ours,
-and some **labels and one formula** are borrowed, with attribution, from a
-source that publishes no byte layout. The distinction is the whole point of
-this file, and the sweeping version quietly destroyed it.
+**Correction, 2026-08-31.** An earlier revision claimed that everything came
+from local sources. The narrower claim above applies to the **wire format**;
+some labels, one formula and the inspect response shape originated in external
+documentation. Their external origin does not establish a local measurement.
 
 ## External sources
 
-### `gitfeber/wpj-toolkit` — MIT
+### Inherited labels and output conventions
 
-<https://github.com/gitfeber/wpj-toolkit>, commit `2bd0ee3` (2026-08-14), read
-on 2026-08-14 and re-checked on 2026-08-25: the HEAD tree was still the same 14
-files. **The pin has not been re-verified since**, and doing so needs a network
-fetch — a manual step, not something `make check` can do.
-
-**Reused here, with attribution:**
+The following were adopted from external documentation:
 
 - FX enumerations — Beam type, Beam feature, Color type, `speedSource`,
-  `bpmDivision`, `linkOrder`. We had the wire fields and the numeric domains;
-  they had the labels. Marked as such in `SPEC.md` §5.
+  `bpmDivision`, `linkOrder`. The wire fields and numeric domains were measured
+  locally; the labels were cross-referenced. See `SPEC.md` §5 for their statuses.
 - The preset identity formula `id = (page - 1) * 20 + (slot - 1)`.
 - The 7-channel order of a palette pad (`red, green, blue, white, amber, lime,
   uv`), used in `tools/wpj_codec.py`.
-- The shape of the inspect response (`schemas/inspect-response.schema.json`),
-  adopted as an output format by `tools/wpj_api.py` so that tooling written
-  against it also works here — offline, with no upload.
+- The inspect response shape emitted by `tools/wpj_api.py`.
 
-**Not reused, because it does not exist there:** any wire-level encoding. The
-toolkit documents inspection *keys* and enums; it publishes no byte layout, no
-container writer, and no record type beyond 101, 135 and 165.
-
-**On the writer.** That repository asks readers not to treat it as a recreation
-of the private WPJ Studio writer. It is not one. Our writer (`tools/wpjlib.py`)
-was derived from our own corpus and confirmed on our own device (experiment
-ACC-01), and could not have been derived from that repository, which publishes
-no writer and no byte layout to derive one from.
-
-**Scope caveat:** the toolkit documents W1 **Mk2** files. Its container is our
-variant A. Our variants B and C do not appear there.
-
-### `wpj-studio.com` — proprietary, not used
-
-A hosted product by the same author, with a private writer behind a paywall.
-We do not call its `POST /api/v1/inspect` or `/validate` endpoints. Two reasons,
-both binding:
-
-1. Doing so would upload project files to a third party, which the repository's
-   local-only rule forbids.
-2. Using someone else's decoder as an oracle would break the provenance chain
-   that gives every line of `SPEC.md` its evidence status.
+Our writer (`tools/wpjlib.py`) was derived from our own corpus and confirmed on
+our own device (experiment ACC-01). Inspection runs locally and offline;
+project files are never uploaded to a third-party decoder.
 
 ### `mseerig/wolfmix-web-remote` — licence unclear, cited only
 
@@ -110,13 +80,11 @@ their own scale, and it is deliberately weaker than the one in `SPEC.md`:
 challenge that returns HTTP 403. **It was not bypassed**, so every forum fact
 here is `snippet`.
 
-### The survey — everything public, checked 2026-08-25
+### Selected public sources — checked 2026-08-25
 
 | Source | Licence | Scope | Value to us |
 |---|---|---|---|
 | [`mseerig/wolfmix-web-remote`](https://github.com/mseerig/wolfmix-web-remote) | README says MIT, **no LICENSE file**, GitHub detects none | USB-MIDI gadget + web UI + OSC bridge. No serial, no protobuf, no `.wpj` | The only public project that drives a W1 live; two hardware-observed firmware behaviours |
-| [`gitfeber/wpj-toolkit`](https://github.com/gitfeber/wpj-toolkit) | MIT | `.wpj` inspect/validate, W1 Mk2 files | Labels for enums we already had the fields for |
-| [WPJ Studio](https://wpj-studio.com/) | proprietary | Hosted inspect/validate, private writer | Its research pages only link the four toolkit documents |
 | [Companion module request #1467](https://github.com/bitfocus/companion-module-requests/issues/1467) | n/a | Open since 2024, labelled *Missing documentation* | **A negative result**: nobody has published a Wolfmix control protocol |
 | OS2L ↔ Wolfmix (forum t=630, VirtualDJ) | n/a | OS2L into **WTOOLS on the host**, port 9996 | The OS2L endpoint is WTOOLS, not the W1 |
 | Wolfmix forum t=736 (staff) | n/a | Vendor position on remote control | "No communication protocols embedded beside MIDI" |

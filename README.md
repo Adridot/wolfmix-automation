@@ -166,13 +166,11 @@ recording what it is.
 
 ## License
 
-[MIT](LICENSE) — chosen to match `wpj-toolkit` so reuse works in both directions.
+[MIT](LICENSE).
 
 ## Acknowledgements
 
-[**gitfeber/wpj-toolkit**](https://github.com/gitfeber/wpj-toolkit) (MIT) for FX
-enumerations, the preset identity formula, the palette channel order and the
-inspect response shape; [**mseerig/wolfmix-web-remote**](https://github.com/mseerig/wolfmix-web-remote)
+[**mseerig/wolfmix-web-remote**](https://github.com/mseerig/wolfmix-web-remote)
 for two hardware-observed MIDI facts, cited not copied; **forum.wolfmix.com**
 for staff statements, quoted with thread ids. Attributed field by field in
 [`PROVENANCE.md`](PROVENANCE.md).

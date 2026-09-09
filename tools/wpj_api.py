@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""Inspect JSON matching the wpj-toolkit schema (MIT), computed locally.
+"""Inspect JSON computed locally and offline.
 
 Module group: Format. Reference: SPEC.md.
 
-Goal: emit the same response shape as WPJ Studio's `POST /api/v1/inspect`
-WPJ Studio (`modelVersion`, `project`, `presets[]`, `fixtures`, `validation`,
-`unknown_tlvs`) so that tooling written against that schema works here — no
-upload, offline. See PROVENANCE.md.
+Emit `modelVersion`, `project`, `presets[]`, `fixtures`, `validation` and
+`unknown_tlvs` without uploading project files. See PROVENANCE.md.
 
-Two deliberate differences, both additive:
-- `fixtures.status` may read "partial" (types 105/116 are decoded) where the
-  original schema reports "unsupported";
+Additional output details:
+- `fixtures.status` may read "partial" (types 105/116 are decoded);
 - `x_records` carries the codec's full decode, so nothing is lost.
 
 Phase, Size, Fade and Speed are measured (FX6-02/03, `SPEC.md` §5): they are
@@ -33,7 +30,7 @@ import wpjlib
 import wpj_codec
 
 MODEL_VERSION = "1"
-# codec key → wpj-toolkit key. The `fN` fallbacks went with FX6-02/03: they
+# Codec key → inspect JSON key. The `fN` fallbacks went with FX6-02/03: they
 # carried the retracted reading (f6 = fade, f9 = phase), which is wrong.
 _FX_OUT = {"effect": "type", "speed": "speedPercent",
            "fade": "fadePercent", "phase": "phasePercent", "size": "sizePercent",
@@ -51,7 +48,7 @@ def _issue(issues, severity, code, message):
 
 
 def _fx(sub):
-    """Sous-message FX → dict wpj-toolkit."""
+    """Map an FX submessage to inspect JSON keys."""
     return {dst: sub[src] for src, dst in _FX_OUT.items() if src in sub}
 
 
@@ -154,7 +151,7 @@ def _cli(argv=None):
     import argparse
     parseur = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parseur.add_argument("projet", nargs="?",
-                         help="emit the wpj-toolkit inspect JSON; "
+                         help="emit inspect JSON; "
                               "with no argument, self-check")
     args = parseur.parse_args(argv)
     if args.projet is None:

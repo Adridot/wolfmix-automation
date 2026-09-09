@@ -3,7 +3,7 @@
 COV-61's worklist puts three names at the top of the `correlated` 25.5 %, and
 they are the same shape: `bpm_division` (`f1`, **1.80 %**), `link_order`
 (`f4`, **1.77 %**) and `speed_source` (`f10`) carry enum labels
-**cross-referenced from `wpj-toolkit`**, an external project, and nothing on
+**cross-referenced from external documentation**, and nothing on
 this hardware has ever tested one. The FX6 campaign of 2026-08-30 measured
 `f2`, `f6`, `f8`, `f9` and `f3`, and never put these three back on the table —
 which is trap 2 exactly, on **4 %** of the corpus. FX6-02 is the reason to take

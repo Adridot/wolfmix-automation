@@ -8,7 +8,6 @@
 | EasyViewConnect | no version declared | its `Info.plist` says nothing |
 | macOS | 26.6.2 (25G83) | `sw_vers` |
 | W1 Mk1 firmware | **2.0.19** since 2026-09-04 — 2.0.18 for every measurement before that date | `GET_SETTINGS` field 14, device connected; PATCH-02 is the first measurement on 2.0.19 |
-| `wpj-toolkit` | commit `2bd0ee3` (2026-08-14) | external, not re-verified since |
 | Cached W1 firmware bundle | 2.0.19, channel `debug`, built 2026-09-01 — and 2.0.18 beside it | `~/Library/Application Support/com.nicolaudiegroup.wtools/wm-fw-bundle-2.0.19/` — the image is encrypted; only `changelog.json` is readable (FW-01) |
 
 The firmware is **read off the device**, not cited. **The trap**: field 13

@@ -105,9 +105,6 @@ protobuf (`field 2` = project name, `field 3` ×100 = presets, `field 15` ×2048
 `field 5` ×80) is a different serialisation needing its own mapping. They cannot
 help decode variant A.
 
-Variant A is the format `gitfeber/wpj-toolkit` documents, from W1 **Mk2** files.
-Variants B and C are documented nowhere else.
-
 ### `.wm` / `.wmx` sidecars — **[observed]**
 
 ASCII, four dot-separated segments: `VVV.<32 hex>.<payload hex>.<64 hex>`.
@@ -245,9 +242,6 @@ a field promoted without evidence fails the gate instead of raising the number
 160 is the only record ever absent outright: **9** files without it, **36** with.
 Record 151 is present in all 45 but carries a **zero-length payload** in exactly
 those same 9 — the rigs that never detached a fixture.
-
-`gitfeber/wpj-toolkit` documents only types 101, 135 and 165; its published
-inspect model emits the other 17 as `unknown_tlvs`, type and length only.
 
 ### 3.1 The `×8` families are the eight groups A–H — **[device-confirmed]**
 
@@ -494,7 +488,7 @@ One device-written pair says count, the other (F30-04) says not-count, so the
 field's meaning stays open — but the firmware does not always leave it alone, and
 a record-by-record differential must expect `f1` to move after a save.
 
-**[correlated]** Preset identity, agreeing with `wpj-toolkit`: the UI is 1-based,
+**[correlated]** Preset identity: the UI is 1-based,
 20 slots per page, `id = (page - 1) * 20 + (slot - 1)`. Id 0 is omitted from the
 wire, as protobuf default.
 
@@ -1052,9 +1046,9 @@ regress past it.
 
 ### FX submessage — shared by Beam, Color and Move
 
-The wire fields are ours; the enum *labels* are cross-referenced with
-`wpj-toolkit` (MIT), which publishes the enumerations but no wire encoding.
-Where both sources cover a value, they agree.
+The wire fields were measured locally; the enum *labels* were cross-referenced
+with external documentation. That cross-reference is not a local device
+measurement; the statuses below retain that distinction.
 
 | Field | Meaning | Domain | Status |
 |---|---|---|---|
@@ -1118,7 +1112,7 @@ of both the field and the label set.
 
 **The property count, corrected — [validated] (FX6-01/02/03).** Two earlier
 revisions of this document got this wrong in opposite directions: one lined
-`f8`/`f6`/`f9` up with the toolkit's three names, the other declared the screens
+`f8`/`f6`/`f9` up with three externally documented names, the other declared the screens
 carried **four** properties for three fields so no assignment could work. Read
 one by one, the three screens carry **five** properties on colour, **six** on
 beam and **seven** on move, and every one of them now has a field:

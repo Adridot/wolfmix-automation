@@ -36,7 +36,7 @@ from a device or an installer.
 **No vendor documents.** The manufacturer's reference manual is used as a
 source and cited by URL and SHA-256 in [`research/vendor.md`](research/vendor.md).
 The PDF itself is git-ignored. Quotations elsewhere are short, factual and
-attributed, with thread ids for forum statements.
+attributed.
 
 **No hosted-service oracle.** No project file is ever uploaded to a third-party
 inspection API. See [`PROVENANCE.md`](PROVENANCE.md) for why that rule is also

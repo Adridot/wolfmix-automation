@@ -168,13 +168,6 @@ recording what it is.
 
 [MIT](LICENSE).
 
-## Acknowledgements
-
-[**mseerig/wolfmix-web-remote**](https://github.com/mseerig/wolfmix-web-remote)
-for two hardware-observed MIDI facts, cited not copied; **forum.wolfmix.com**
-for staff statements, quoted with thread ids. Attributed field by field in
-[`PROVENANCE.md`](PROVENANCE.md).
-
 ---
 
 <div align="center">

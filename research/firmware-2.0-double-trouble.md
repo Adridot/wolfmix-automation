@@ -7,12 +7,6 @@ the residual candidates are below.
 
 ## Retrieval note
 
-`forum.wolfmix.com` is behind a Cloudflare challenge (HTTP 403 on
-`viewtopic.php?t=1101`, the English feature breakdown; same for `t=1100`,
-the German one). No bypass was attempted. Everything sourced from the forum
-below comes from **search-result snippets only** and is marked *low*
-confidence.
-
 The primary usable source is the **official Wolfmix W1 Reference Manual
 version 2.0 (EN)**, which is public and fetchable:
 <https://storage.googleapis.com/nicolaudie-us-litterature/Release/wolfmix_w1_reference_manual_en.pdf>
@@ -45,16 +39,13 @@ feature store a scalar in the project file?
 | Feature | UI screen | Per-project state? | Source | Confidence |
 |---|---|---|---|---|
 | Two FX engines per type (Color/Move/Beam) | Home — SHIFT + COLOR/MOVE/BEAM FX toggles engine 1 ↔ 2 | Yes, but structural (duplicated FX blocks inside preset records), not a scalar | manual 2.0, Home chapter | high |
-| Presets 100 → 200 | Preset screen | Capacity, not a stored value | forum snippet via search | low |
-| Live Edits 40 → 80 | Live Edit screen | Capacity | forum snippet via search | low |
 | Projects 6 → 100 | Setup → Projects | Device capacity; manual 2.0 states "Up to 100 projects, or 3.5mb" | manual 2.0, Projects chapter | high |
 | Gobos / positions / colors: 20 per group, 4 pages | Static Gobo / Static Position / Static Color, "Expand Mode" | Palette data, arrays not scalars | manual 2.0 | high |
 | Intelligent Preset (generates ~80 presets) | Preset → Intelligent Preset (`WM_MODE_INTELLIGENT_PRESET`) | Generates presets; no persisted parameter documented | manual 2.0 TOC; alia.com.au | high / medium |
-| Wolf Rider Beam FX, criss-cross beams | Beam FX | Per-preset FX type enum | Bekafun; forum snippet | medium |
+| Wolf Rider Beam FX, criss-cross beams | Beam FX | Per-preset FX type enum | Bekafun | medium |
 | Sequencer with phase and fade | Move FX / Beam FX sequencer | Per-preset FX properties | manual 2.0 | high |
-| LIME channel support | Color Picker, RGB+ mode | Per-fixture channel data | Bekafun; forum snippet | medium |
+| LIME channel support | Color Picker, RGB+ mode | Per-fixture channel data | Bekafun | medium |
 | FOCUS OFFSET, FAN, CROSS | Move FX + Fixture Offset Mode | Per-fixture / per-preset | manual 2.0, Move FX chapter | high |
-| Preset combining / stacking | Preset screen | Per-preset flags | forum snippet (t=1111) | low |
 | Fixture & Group FX linking (LINK NONE / GROUP / FIXTURE) | Color/Move/Beam FX screens | Per-preset enum | manual 2.0 | high |
 | Flash MIDI mapping; new Mappings screen | Setup → Mappings (`WM_MODE_MAPPING`) | Mappings are project data per manual ("Group names and mappings") | manual 2.0 | high |
 | Settings split into DMX / General / Project / Presets | Setup → Settings | The **Project** category is the four flash-FX group exclusions — already decoded as f1/f3/f8/f10 | manual 2.0, Settings chapter | high |
@@ -91,13 +82,10 @@ Ranked. Each names a single device-side change to make, save, and diff.
 ### 1. MAIN dimmer (master level) — medium confidence, testable
 
 The Home screen carries a **MAIN dimmer** next to the group dimmers, changed
-with **SHIFT + any encoder** (manual 2.0, Home chapter). Its resting value is
-100 %: a forum thread title asks why WTOOLS dims "the Wolfmix Main Dimmer
-from 100% to 20%" ([t=430](https://forum.wolfmix.com/viewtopic.php?t=430),
-title text from search results, *low* confidence on the body). A 0–100 master
-level defaulting to 100 is the single best-fitting explanation for a field
-that reads 100 in every corpus file, and it belongs naturally next to
-BLACKOUT and the flash-FX state in record 102.
+with **SHIFT + any encoder** (manual 2.0, Home chapter). A master level is a
+candidate explanation for a field that reads 100 in every corpus file, next
+to BLACKOUT and the flash-FX state in record 102. Its default and persistence
+remain unverified here.
 
 **Caveat that must be cleared first:** `wpj-format-registry.md` (FX-09)
 records "master brightness set to 80 %" as a negative, but does not name the
@@ -145,7 +133,7 @@ if candidates 1–3 all fail.
 
 | Not `field 11` | Why |
 |---|---|
-| Any 2.0 "doubling" (presets 200, live edits 80, projects 100, palettes) | Capacities of the *device*, not per-project values. If `f11` were a preset capacity it would read 200 in 2.0-written corpus files; it reads 100 everywhere. |
+| Device capacities (projects, palettes) | Capacities of the *device*, not per-project values. |
 | Second FX engine | Structural duplication inside preset records; the operator already confirmed only record 102 moves for flash-FX edits, and FX engines are not flash FX. |
 | Intelligent Preset | An action that writes 80 preset records; nothing scalar persists in 102. |
 | Wolf Rider, criss-cross, sequencer phase/fade | Per-preset FX type and FX property values, in preset records. |
@@ -161,10 +149,6 @@ if candidates 1–3 all fail.
 - The W1 is advertised as supporting **up to 4 DMX universes**; the Settings
   DMX category maps XLR A–D to universes 1–4 (manual 2.0). This matches the
   `activatedUniverses = 2` / `availableUniverses = 4` the W1 reports.
-- **Universe 2 is free**: it only requires assigning an XLR socket to it in
-  Settings (forum snippets, [t=455](https://forum.wolfmix.com/viewtopic.php?t=455),
-  [t=877](https://forum.wolfmix.com/viewtopic.php?t=877) — *low* confidence,
-  bodies not retrievable).
 - **Universes 3 and 4 are a paid add-on** bought through WTOOLS. Manual 2.0,
   WTOOLS chapter: purchase add-ons "including extra DMX universes, WLINK and
   3D Link". WLINK status is shown on the WTOOLS *My Wolf* screen as an
@@ -180,28 +164,13 @@ per-project feature gate, and a gate would not be encoded as 100. Universe
 *assignment* of a fixture (universe + address) is project data, but it lives
 with the fixture records, not in 102.
 
-## Project file format and backwards compatibility in 2.0
+## Upgrade warning
 
-*All of this is from search-result snippets of Cloudflare-blocked forum
-threads; treat as **low** confidence and verify on-device before relying on
-it.*
-
-- Upgrading to 2.0 **erases all projects on the controller**; back up via
-  WTOOLS first. This is stated on the public
-  [alia.com.au](https://alia.com.au/wolfmix-beta-2-0-double-trouble-hands-on-preview-available-now/)
-  page too (*medium* confidence) — it warns projects "will be cleared from
-  the controller".
-- Projects opened under 2.0 become **2.0-native and are no longer compatible
-  with 1.x**; syncing a 1.x project from WTOOLS is supposed to prompt to
-  convert it (the prompt was reported missing in 2.0.1,
-  [t=1056](https://forum.wolfmix.com/viewtopic.php?t=1056)).
-- Conversion **appends a `v2` suffix** to the project name, deliberately, so
-  the 1.x original is not overwritten on backup.
-
-That last point is the only format-level claim with a testable side effect,
-and it is a *name* change, not a structural one. No public source describes
-the container, the record types, or a schema-version bump — consistent with
-our own finding that `field 11` exists in schema 8 as well as 10 and 11.
+Upgrading to 2.0 **erases all projects on the controller**; back up via
+WTOOLS first. The public
+[alia.com.au](https://alia.com.au/wolfmix-beta-2-0-double-trouble-hands-on-preview-available-now/)
+page warns projects "will be cleared from the controller" (*medium*
+confidence).
 
 ## Bottom line
 

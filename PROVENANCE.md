@@ -52,18 +52,6 @@ Our writer (`tools/wpjlib.py`) was derived from our own corpus and confirmed on
 our own device (experiment ACC-01). Inspection runs locally and offline;
 project files are never uploaded to a third-party decoder.
 
-### `mseerig/wolfmix-web-remote` — licence unclear, cited only
-
-<https://github.com/mseerig/wolfmix-web-remote>. Its README claims MIT but the
-tree contains **no LICENSE file** and the GitHub API reports no detected
-licence. Treat as all-rights-reserved: **cite, do not copy.**
-
-Two hardware-observed behaviours are quoted as facts in `research/`: the W1 is
-a MIDI **sink only** (no feedback path), and on firmware 2.0 page switching and
-live-effect editing over MIDI are not supported. Its default MIDI map is that
-author's own learned assignment, **not** a factory map — do not publish it as
-one.
-
 ### How external claims are graded
 
 An external source cannot be `device-confirmed` by us, so those findings carry
@@ -72,35 +60,16 @@ their own scale, and it is deliberately weaker than the one in `SPEC.md`:
 | Tier | Meaning |
 |---|---|
 | `src-doc` | stated in a source we fetched ourselves — the fact is *that the source says it*, not that it is true of our hardware |
-| `src-tested` | the source claims it observed the behaviour on real Wolfmix hardware |
 | `snippet` | reachable only through a search-engine summary; the page itself refused automated fetch. Weakest tier, treat as a lead |
 | `ours-inferred` | our reading of the source, not something it says |
-
-`forum.wolfmix.com`, `qlcplus.org/forum` and some vendor pages sit behind a bot
-challenge that returns HTTP 403. **It was not bypassed**, so every forum fact
-here is `snippet`.
 
 ### Selected public sources — checked 2026-08-25
 
 | Source | Licence | Scope | Value to us |
 |---|---|---|---|
-| [`mseerig/wolfmix-web-remote`](https://github.com/mseerig/wolfmix-web-remote) | README says MIT, **no LICENSE file**, GitHub detects none | USB-MIDI gadget + web UI + OSC bridge. No serial, no protobuf, no `.wpj` | The only public project that drives a W1 live; two hardware-observed firmware behaviours |
 | [Companion module request #1467](https://github.com/bitfocus/companion-module-requests/issues/1467) | n/a | Open since 2024, labelled *Missing documentation* | **A negative result**: nobody has published a Wolfmix control protocol |
-| OS2L ↔ Wolfmix (forum t=630, VirtualDJ) | n/a | OS2L into **WTOOLS on the host**, port 9996 | The OS2L endpoint is WTOOLS, not the W1 |
-| Wolfmix forum t=736 (staff) | n/a | Vendor position on remote control | "No communication protocols embedded beside MIDI" |
 | Magic 3D Easy View / MEVP | proprietary | A Windows **DLL** loaded in-process; ArtNet is the documented interop | Dead end for the UDP 3024 link we sniffed — MEVP is not a network protocol |
-| GitHub search `wolfmix` | n/a | 3 repositories total | Two are unrelated name collisions |
 
-Nothing on npm, no vendor SDK, no `.proto`, no published event list for the USB
-serial link: **the protocol work in `tools/wolfmix.py` has no public prior
-art.** Three second-order facts from the same survey are worth keeping because
-each one saves someone a search:
-
-- **OS2L reaches the device over the same USB link we speak.** The W1 honours
-  beat/BPM sync only — `os2l_button`, `os2l_cmd`, `os2l_info` and `os2l_scene`
-  are not acted on. So there is an unidentified beat event on our link, and
-  `Settings.extSyncState` is presumably its gate. `ours-inferred`, and a cheap
-  target.
 - **Nothing public documents the WTOOLS → Easy View link**, the UDP port 3024,
   its frame format or its XOR. This entry used to add "Easy View also ingests
   ArtNet, so a visualiser fed by our own data does not need those frames
@@ -113,9 +82,6 @@ each one saves someone a search:
   about a proprietary link rather than a free one, and the price is that a
   fixture profile generated here cannot be exercised in the visualiser without
   WTOOLS driving it.
-- **`wolfmix_project_v2` does not exist.** The only "v2" in this world is
-  cosmetic: converting a pre-2.0 project appends a `v2` suffix to the project
-  *name*. Do not go looking for a v2 container.
 
 ### The `WM_MODE_*` identifiers — names read, values measured
 
@@ -144,11 +110,10 @@ values, and the new modes living at 39–44:
 | `WM_MODE_POSITION_PICKER` | `WM_MODE_BPM`, `WM_MODE_FILE_BROWSER`, `WM_MODE_INTELLIGENT_PRESET` |
 | `WM_MODE_HUNGRY_WOLF` | `WM_MODE_LIVE_EDIT_MACRO_EDIT`, `WM_MODE_MAPPING`, `WM_MODE_USB_STICK` |
 
-### `forum.wolfmix.com` and vendor guides — quoted facts
+### Vendor guides — quoted facts
 
-Staff statements and user reports are quoted with their thread id (e.g. t=736
-for "no communication protocols embedded beside MIDI"). Vendor guides are cited
-by number. Short factual quotations, attributed; no document is reproduced.
+Vendor guides are cited by number. Short factual quotations, attributed; no
+document is reproduced.
 
 ## Corpus — none of it is published
 

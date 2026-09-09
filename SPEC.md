@@ -55,6 +55,7 @@ message.
 | UPLOAD-01, UPLOAD-02, UPLOAD-03, UPLOAD-04 (2026-08-31), UPLOAD-05, UPLOAD-06, UPLOAD-07 (2026-09-04) | The full resource-flash evidence chain is not consolidated here: tty channel, log-derived count, bundle manifest, prior uploads and update replacement. §10.2 now contains UPLOAD-07's exact host-side framing, run and confirmed by UPLOAD-08. |
 | PROFILE-01 (2026-08-31), PROFILE-02, PROFILE-03, PROFILE-04 (2026-09-01) | Reading one fixture profile off the controller: `GET_PROFILE`'s reply layout, the sweep of 221 profiles that found no unnamed field and refuted three of the first pass's sub-readings, the preset `f4` axis settled against `ssl2.CIBLE_PRESET`, and the fact that the locally-authored profiles are served too. §10.2 describes the link without this read on it, and §7's record 116 now names the same key space (PROFILE-05, consolidated) without saying where the other side of it is read. |
 | GUARD-01 (2026-08-31) | The nine bench measures of the write-path guards. They constrain the tools, not the format, so this may end up belonging in `docs/` rather than here — that decision is itself pending. |
+| EV-01 (2026-09-09) | The bounded Easy View `.ev` container observation lives in `research/versions.md`; no project schema or decryption procedure is consolidated into this Wolfmix format specification. |
 
 **On file counts.** A figure like "45/45" below is **historical**: it names the
 corpus that was present when the claim was measured, not a corpus you have. It

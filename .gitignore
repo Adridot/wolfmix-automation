@@ -14,6 +14,7 @@ __pycache__/
 *.wpj
 *.wm
 *.wmx
+*.ev
 corpus/**/dmx/
 research/vendor/
 

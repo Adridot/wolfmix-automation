@@ -100,3 +100,19 @@ wheels: **no `unknownFields` anywhere**. Three sub-readings of the first pass
 did not survive the sweep, and are corrected in the ledger rather than here:
 the body's `f2` is not ×16, the body's `f5`/`f6` are not always zero, and the
 mode table's `f3` is not always 1.
+
+## Easy View 3 `.ev` project container — **[observed]**
+
+One operator-owned project saved by Easy View 3.0.0 build
+`26.0819.661.293` was inspected locally on 2026-09-09. Its outer container is
+a ZIP archive using traditional PKWARE encryption (ZipCrypto). The central
+directory exposes 41 encrypted entries, including `project.ev`, `textures/`
+and `wheels/`.
+
+A local interoperability test produced an unlocked copy. The inner
+`project.ev` is XML rooted at `EVFILE`, with `TYPE="EV"` and `VERSION="5"`.
+This is structural evidence from one owned file, not a general compatibility
+claim. No project archive, extracted XML, bundled resource, password, internal
+encryption state, known-plaintext material or recovery command is committed.
+The repository ships no `.ev` decryptor and begins any further inspection only
+from a copy the operator has already unlocked by lawful local means (EV-01).
